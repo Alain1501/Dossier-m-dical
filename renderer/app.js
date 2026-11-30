@@ -1741,7 +1741,6 @@
     }
 
     wrap.append(consultOutputs(c));
-    { const emb = window.DMApp.rxEmbed && window.DMApp.rxEmbed.node(c.id); if (emb) wrap.append(emb); }
 
     const mDetails = h('details', { class: 'li', open: consultMeasure(c, false) ? true : null });
     const extra = h('p', { class: 'computed' });
@@ -1760,6 +1759,8 @@
     wrap.append(h('h3', null, 'Examen clinique'), examBlock(c));
     wrap.append(h('h3', null, 'Synthèse et conduite à tenir'), grid(S.consultAfter, function () { return c; }));
     wrap.append(h('div', { class: 'row-actions closing-bar' }, h('span', { class: 'spacer' }), h('button', { type: 'button', class: 'btn primary big', 'data-act': 'close-consult', onClick: function () { window.DMApp.openClosing(c); } }, 'Terminer la consultation')));
+    { const emb = window.DMApp.rxEmbed && window.DMApp.rxEmbed.node(c.id);
+      if (emb) { wrap.classList.add('consult-left'); return h('div', { class: 'consult-split' }, wrap, h('div', { class: 'consult-right' }, emb)); } }
     return wrap;
   }
 
