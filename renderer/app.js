@@ -1698,7 +1698,7 @@
     const list = h('ul', { class: 'vs-list' });
     rxs.forEach(function (r) {
       list.append(h('li', null, 'Ordonnance ' + (r.number || 'brouillon') + ', ' + (r.lines || []).length + ' ligne(s) ',
-        h('button', { type: 'button', class: 'link', onClick: function () { if (r.status === 'draft' && window.DMApp.rxEmbed) { run(function () { return window.DMApp.rxEmbed.start(c.id); }); return; } state.rxOpen = r.id; goTab('prescriptions'); renderContent(); } }, r.status === 'draft' ? 'Reprendre' : 'Ouvrir')));
+        h('button', { type: 'button', class: 'link', onClick: function () { if (window.DMApp.rxEmbed) { run(function () { return window.DMApp.rxEmbed.start(c.id, r.id); }); return; } state.rxOpen = r.id; goTab('prescriptions'); renderContent(); } }, r.status === 'draft' ? 'Reprendre' : 'Ouvrir')));
     });
     ords.forEach(function (o) {
       list.append(h('li', null, (o.type === 'lettre' ? 'Lettre au spécialiste' : 'Examens ou soins') + (o.status === 'draft' ? ' (brouillon) ' : ' '),

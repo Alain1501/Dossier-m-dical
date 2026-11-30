@@ -833,7 +833,8 @@
         setTimeout(function () { notify(rx.addedTreatments.map(function (t) { return t.drug; }).join(', ') + ' : ajouté au traitement habituel (durée longue). Réévaluation prévue le ' + A.fmtDate(rx.addedTreatments[0].reviewAt) + '.'); }, 50);
       }
       const stay = !!ED.embedFor;
-      ED.work = null; ED.preview = null; ED.refs = {}; ED.embedFor = null;
+      ED.work = null; ED.preview = null; ED.refs = {};
+      ED.embedView = stay ? rx.id : null; if (!stay) ED.embedFor = null;
       state.rxOpen = stay ? null : rx.id;
       notify('Ordonnance ' + rx.number + ' validée.');
       A.renderContent();
@@ -879,7 +880,7 @@
     const validate = h('button', { type: 'button', class: 'btn primary', onClick: function () { run(validateCurrent); } }, 'Valider l\'ordonnance');
     ED.refs.summary = { status: status, saved: saved, validate: validate };
     const back = h('button', { type: 'button', class: 'btn', onClick: function () {
-      run(async function () { const cid = ED.work.consultationId; if (ED.work.lines.length) await persist(); ED.work = null; ED.embedFor = null; state.rxOpen = null; if (cid) A.returnToConsult(cid); else A.renderContent(); });
+      run(async function () { const cid = ED.work.consultationId; if (ED.work.lines.length) await persist(); ED.work = null; ED.embedFor = null; ED.embedView = null; state.rxOpen = null; if (cid) A.returnToConsult(cid); else A.renderContent(); });
     } }, ED.embedFor ? 'Fermer (le brouillon est gardé)' : ED.work.consultationId ? 'Retour à la consultation' : 'Retour aux ordonnances');
     const del = h('button', { type: 'button', class: 'btn danger-outline', onClick: function () {
       if (!window.confirm('Supprimer ce brouillon d\'ordonnance ?')) return;
@@ -888,7 +889,7 @@
           await api.rxDelete(p.id, ED.work.id);
           p.prescriptions = p.prescriptions.filter(function (r) { return r.id !== ED.work.id; });
         }
-        ED.work = null; ED.embedFor = null; state.rxOpen = null; A.renderContent(); A.renderTabs();
+        ED.work = null; ED.embedFor = null; ED.embedView = null; state.rxOpen = null; A.renderContent(); A.renderTabs();
       });
     } }, 'Supprimer le brouillon');
     left.append(
@@ -1043,22 +1044,81 @@
   }
   A.actions.newRx = newRx;
   /* Ordonnance dans l'écran de la consultation : on ne change plus d'écran */
-  async function embedStart(consultId) {
+  async function embedStart(consultId, rxId, forceNew) {
     if (state.isNew || !state.patient.id || state.dirty) {
       const ok = await A.savePatient();
       if (!ok) return;
     }
     const p = state.patient;
-    const draft = (p.prescriptions || []).find(function (r) { return r.consultationId === consultId && r.status === 'draft'; });
-    ED.work = draft ? workFromRx(draft) : { id: null, date: L.todayISO(), note: '', validity: '', consultationId: consultId, lines: [] };
+    if (ED.work && ED.work.lines.length && ED.embedFor === consultId) await persist();
+    ED.embedView = null;
+    const mine = (p.prescriptions || []).filter(function (r) { return r.consultationId === consultId && r.status !== 'cancelled'; });
+    let target = rxId ? mine.find(function (r) { return r.id === rxId; }) : (forceNew ? null : mine.find(function (r) { return r.status === 'draft'; }));
+    if (target && target.status !== 'draft') { ED.work = null; ED.embedView = target.id; }
+    else ED.work = target ? workFromRx(target) : { id: null, date: L.todayISO(), note: '', validity: '', consultationId: consultId, lines: [] };
     ED.savedAt = null; ED.embedFor = consultId;
     A.renderContent();
   }
+  function embedViewer(rx) {
+    const p = state.patient;
+    const left = h('div', { class: 'rx-left' },
+      h('div', { class: 'row-actions' },
+        h('button', { type: 'button', class: 'btn', onClick: function () { ED.embedView = null; ED.embedFor = null; A.renderContent(); } }, 'Fermer'),
+        h('span', { class: 'spacer' }),
+        h('button', { type: 'button', class: 'btn primary', onClick: function () { printRx(rx); } }, 'Imprimer'),
+        h('button', { type: 'button', class: 'btn', onClick: function () {
+          run(async function () {
+            const d = await api.rxDuplicate(p.id, rx.id);
+            upsertRx(d); ED.work = workFromRx(d); ED.embedView = null;
+            notify('Nouveau brouillon créé à partir de l\'ordonnance ' + rx.number + '.');
+            A.renderContent();
+          });
+        } }, 'Renouveler (dupliquer)'),
+        h('button', { type: 'button', class: 'btn danger-outline', onClick: function () {
+          run(async function () {
+            const reason = await A.askText('Annuler l\'ordonnance ' + rx.number, 'L\'ordonnance reste au dossier, marquée annulée. Motif requis.', 'Motif', { danger: true, okLabel: 'Annuler l\'ordonnance' });
+            if (reason === null) return;
+            const c = await api.rxCancel(p.id, rx.id, reason);
+            upsertRx(c); ED.embedView = null; A.renderContent();
+          });
+        } }, 'Annuler l\'ordonnance')),
+      h('p', { class: 'hint' }, 'Ordonnance ' + (rx.number || '') + ' validée. Elle n\'est plus modifiable : dupliquez-la pour la renouveler, ou créez une nouvelle ordonnance.'));
+    const right = h('aside', { class: 'rx-preview', 'aria-label': 'Ordonnance' }, h('div', { class: 'rx-preview-ttl' }, 'Ordonnance ' + (rx.number || '')));
+    const sheet = printSheet(rx); sheet.classList.add('show-preview'); right.append(sheet);
+    return h('div', { class: 'rx-editor rx-embed' }, h('div', { class: 'rx-split' }, left, right));
+  }
+  function embedTabs(consultId) {
+    const p = state.patient;
+    const mine = (p.prescriptions || []).filter(function (r) { return r.consultationId === consultId && r.status !== 'cancelled'; });
+    const bar = h('div', { class: 'rx-tabs' });
+    let n = 0, activeSeen = false;
+    mine.forEach(function (r) {
+      n++;
+      const active = (ED.work && ED.work.id === r.id) || ED.embedView === r.id;
+      if (active) activeSeen = true;
+      bar.append(h('button', { type: 'button', class: 'rx-tab' + (active ? ' on' : ''), 'data-rx-tab': r.id, onClick: function () { run(function () { return embedStart(consultId, r.id); }); } },
+        'Ordonnance ' + n + (r.status === 'draft' ? ' (brouillon)' : ' · ' + (r.number || ''))));
+    });
+    if (!activeSeen && ED.work) { n++; bar.append(h('span', { class: 'rx-tab on' }, 'Ordonnance ' + n + ' (nouvelle)')); }
+    bar.append(h('button', { type: 'button', class: 'btn small', 'data-act': 'rx-new-another', onClick: function () { run(function () { return embedStart(consultId, null, true); }); } }, '+ Nouvelle ordonnance'));
+    return bar;
+  }
   A.rxEmbed = {
     start: embedStart,
-    active: function (consultId) { return ED.embedFor === consultId && !!ED.work; },
-    node: function (consultId) { return ED.embedFor === consultId && ED.work ? editor() : null; },
+    active: function (consultId) { return ED.embedFor === consultId && !!(ED.work || ED.embedView); },
+    node: function (consultId) {
+      if (ED.embedFor !== consultId) return null;
+      let body = null;
+      if (ED.work) body = editor();
+      else if (ED.embedView) {
+        const rx = (state.patient.prescriptions || []).find(function (r) { return r.id === ED.embedView; });
+        body = rx ? embedViewer(rx) : null;
+      }
+      if (!body) return null;
+      return h('div', { class: 'rx-embed-wrap' }, embedTabs(consultId), body);
+    },
   };
+
   /* Ordonnance préparée depuis la conduite à tenir : lignes à vérifier par le médecin */
   A.actions.newRxWith = async function (lines, exams, consultId) {
     if (consultId) await embedStart(consultId); else await newRx();
