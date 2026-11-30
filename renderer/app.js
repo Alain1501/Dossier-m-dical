@@ -1698,7 +1698,7 @@
     const list = h('ul', { class: 'vs-list' });
     rxs.forEach(function (r) {
       list.append(h('li', null, 'Ordonnance ' + (r.number || 'brouillon') + ', ' + (r.lines || []).length + ' ligne(s) ',
-        h('button', { type: 'button', class: 'link', onClick: function () { state.rxOpen = r.id; goTab('prescriptions'); renderContent(); } }, r.status === 'draft' ? 'Reprendre' : 'Ouvrir')));
+        h('button', { type: 'button', class: 'link', onClick: function () { if (r.status === 'draft' && window.DMApp.rxEmbed) { run(function () { return window.DMApp.rxEmbed.start(c.id); }); return; } state.rxOpen = r.id; goTab('prescriptions'); renderContent(); } }, r.status === 'draft' ? 'Reprendre' : 'Ouvrir')));
     });
     ords.forEach(function (o) {
       list.append(h('li', null, (o.type === 'lettre' ? 'Lettre au spécialiste' : 'Examens ou soins') + (o.status === 'draft' ? ' (brouillon) ' : ' '),
@@ -1708,7 +1708,7 @@
     const act = window.DMApp.actions;
     const mk = function (label, fn, primary) { return h('button', { type: 'button', class: 'btn' + (primary ? ' primary' : ''), onClick: function () { run(fn); } }, label); };
     box.append(list, h('div', { class: 'row-actions' },
-      mk('+ Ordonnance', function () { return act.newRxWith([], [], c.id); }, true),
+      mk('+ Ordonnance', function () { return window.DMApp.rxEmbed ? window.DMApp.rxEmbed.start(c.id) : act.newRxWith([], [], c.id); }, true),
       mk('+ Biologie', function () { return act.newOrder('bio', c.id); }),
       mk('+ Imagerie', function () { return act.newOrder('imagerie', c.id); }),
       mk('+ Soins', function () { return act.newOrder('ide', c.id); }),
@@ -1741,6 +1741,7 @@
     }
 
     wrap.append(consultOutputs(c));
+    { const emb = window.DMApp.rxEmbed && window.DMApp.rxEmbed.node(c.id); if (emb) wrap.append(emb); }
 
     const mDetails = h('details', { class: 'li', open: consultMeasure(c, false) ? true : null });
     const extra = h('p', { class: 'computed' });

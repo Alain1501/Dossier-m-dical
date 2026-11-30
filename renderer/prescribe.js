@@ -832,8 +832,9 @@
         A.renderTabs();
         setTimeout(function () { notify(rx.addedTreatments.map(function (t) { return t.drug; }).join(', ') + ' : ajouté au traitement habituel (durée longue). Réévaluation prévue le ' + A.fmtDate(rx.addedTreatments[0].reviewAt) + '.'); }, 50);
       }
-      ED.work = null; ED.preview = null; ED.refs = {};
-      state.rxOpen = rx.id;
+      const stay = !!ED.embedFor;
+      ED.work = null; ED.preview = null; ED.refs = {}; ED.embedFor = null;
+      state.rxOpen = stay ? null : rx.id;
       notify('Ordonnance ' + rx.number + ' validée.');
       A.renderContent();
     } finally { ED.busy = false; }
@@ -841,7 +842,7 @@
 
   function editor() {
     const p = state.patient;
-    const wrap = h('div', { class: 'rx-editor' });
+    const wrap = h('div', { class: 'rx-editor' + (ED.embedFor ? ' rx-embed' : '') });
     const left = h('div', { class: 'rx-left' });
     ED.refs = {};
     ED.refs.liveBox = h('aside', { class: 'rx-preview', 'aria-label': 'Ordonnance en cours' });
@@ -878,8 +879,8 @@
     const validate = h('button', { type: 'button', class: 'btn primary', onClick: function () { run(validateCurrent); } }, 'Valider l\'ordonnance');
     ED.refs.summary = { status: status, saved: saved, validate: validate };
     const back = h('button', { type: 'button', class: 'btn', onClick: function () {
-      run(async function () { const cid = ED.work.consultationId; if (ED.work.lines.length) await persist(); ED.work = null; state.rxOpen = null; if (cid) A.returnToConsult(cid); else A.renderContent(); });
-    } }, ED.work.consultationId ? 'Retour à la consultation' : 'Retour aux ordonnances');
+      run(async function () { const cid = ED.work.consultationId; if (ED.work.lines.length) await persist(); ED.work = null; ED.embedFor = null; state.rxOpen = null; if (cid) A.returnToConsult(cid); else A.renderContent(); });
+    } }, ED.embedFor ? 'Fermer (le brouillon est gardé)' : ED.work.consultationId ? 'Retour à la consultation' : 'Retour aux ordonnances');
     const del = h('button', { type: 'button', class: 'btn danger-outline', onClick: function () {
       if (!window.confirm('Supprimer ce brouillon d\'ordonnance ?')) return;
       run(async function () {
@@ -887,16 +888,16 @@
           await api.rxDelete(p.id, ED.work.id);
           p.prescriptions = p.prescriptions.filter(function (r) { return r.id !== ED.work.id; });
         }
-        ED.work = null; state.rxOpen = null; A.renderContent(); A.renderTabs();
+        ED.work = null; ED.embedFor = null; state.rxOpen = null; A.renderContent(); A.renderTabs();
       });
     } }, 'Supprimer le brouillon');
     left.append(
       h('div', { class: 'row-actions' }, back, h('span', { class: 'spacer' }), del),
-      h('h3', null, 'Nouvelle ordonnance'),
+      ED.embedFor ? '' : h('h3', null, 'Nouvelle ordonnance'),
       h('div', { class: 'grid' },
         h('label', { class: 'fld' }, h('span', { class: 'lbl' }, 'Date'), date),
         h('label', { class: 'fld wide' }, h('span', { class: 'lbl' }, 'Mentions (renouvellement, validité)'), validity),
-        (p.consultations || []).length ? h('label', { class: 'fld wide' }, h('span', { class: 'lbl' }, 'Consultation liée (pour contrôler la cohérence avec le motif)'),
+        (!ED.embedFor && (p.consultations || []).length) ? h('label', { class: 'fld wide' }, h('span', { class: 'lbl' }, 'Consultation liée (pour contrôler la cohérence avec le motif)'),
           (function () {
             const sel = h('select', { 'data-consult': '1' }, h('option', { value: '' }, 'Aucune'),
               (p.consultations || []).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).slice(0, 15).map(function (c) {
@@ -1041,9 +1042,26 @@
     A.renderContent();
   }
   A.actions.newRx = newRx;
+  /* Ordonnance dans l'écran de la consultation : on ne change plus d'écran */
+  async function embedStart(consultId) {
+    if (state.isNew || !state.patient.id || state.dirty) {
+      const ok = await A.savePatient();
+      if (!ok) return;
+    }
+    const p = state.patient;
+    const draft = (p.prescriptions || []).find(function (r) { return r.consultationId === consultId && r.status === 'draft'; });
+    ED.work = draft ? workFromRx(draft) : { id: null, date: L.todayISO(), note: '', validity: '', consultationId: consultId, lines: [] };
+    ED.savedAt = null; ED.embedFor = consultId;
+    A.renderContent();
+  }
+  A.rxEmbed = {
+    start: embedStart,
+    active: function (consultId) { return ED.embedFor === consultId && !!ED.work; },
+    node: function (consultId) { return ED.embedFor === consultId && ED.work ? editor() : null; },
+  };
   /* Ordonnance préparée depuis la conduite à tenir : lignes à vérifier par le médecin */
   A.actions.newRxWith = async function (lines, exams, consultId) {
-    await newRx();
+    if (consultId) await embedStart(consultId); else await newRx();
     if (!ED.work) return;
     ED.work.consultationId = consultId || '';
     (lines || []).forEach(function (l) {
