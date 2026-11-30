@@ -1064,14 +1064,19 @@ body { overflow-x: hidden; }
 
 .rx-embed { margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--line); }
 
-/* Consultation à gauche, ordonnance à droite, côte à côte */
-.consult-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+/* Consultation | écriture de la prescription (gauche) | ordonnance en lignes (droite), côte à côte */
 .consult-left { min-width: 0; }
-.consult-right { position: sticky; top: 150px; max-height: calc(100vh - 160px); overflow: auto; min-width: 0; padding: 0 4px 0 0; }
-.consult-right .rx-embed { margin-top: 0; padding-top: 0; border-top: 0; }
-.consult-right .rx-split { grid-template-columns: minmax(0, 1fr); }
-.consult-right .rx-preview { position: static; max-height: none; margin-top: 14px; }
-@media (max-width: 1000px) { .consult-split { grid-template-columns: minmax(0, 1fr); } .consult-right { position: static; max-height: none; } }
+@media (min-width: 1401px) {
+  .tab-content:has(.consult-split) { max-width: none; }
+  .consult-split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 0.85fr); gap: 16px; align-items: start; }
+  .consult-right, .consult-right .rx-embed, .consult-right .rx-editor, .consult-right .rx-split { display: contents; }
+  .consult-split .rx-left, .consult-split .rx-preview { position: sticky; top: 150px; max-height: calc(100vh - 160px); overflow: auto; min-width: 0; }
+  .consult-split .rx-preview { margin: 0; }
+}
+@media (max-width: 1400px) {
+  .consult-split { display: block; }
+  .consult-right { margin-top: 18px; padding-top: 12px; border-top: 2px solid var(--line); }
+}
 
 /* version en ligne : pas d'IA locale */
 .ai-ind { display: none !important; }
