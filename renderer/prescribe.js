@@ -463,7 +463,7 @@
   }, 120);
   ED.seq = 0;
 
-  function changed() { previewLater(); persistLater(); }
+  function changed() { previewLater(); persistLater(); try { drawLivePreview(); } catch (e) {} }
 
   function lineById(id) { return ED.work.lines.find(function (l) { return l.id === id; }); }
 
@@ -633,6 +633,33 @@
       }
     });
     updateSummary();
+  }
+
+  /* Zone de droite : l'ordonnance telle qu'elle sera imprimée, ligne après ligne, mise à jour à chaque saisie */
+  function drawLivePreview() {
+    const box = ED.refs && ED.refs.liveBox;
+    if (!box || !ED.work) return;
+    const byId = {};
+    if (ED.preview && ED.preview.rx) ED.preview.rx.lines.forEach(function (l) { byId[l.id] = l; });
+    const lines = ED.work.lines.map(function (w) {
+      const c = byId[w.id];
+      let poso = '', dci = '', qtyText = '';
+      if (w.kind === 'free') poso = w.posoText || '';
+      else {
+        try { poso = c && c.schedule ? P.format(c.schedule) : (w.posoInput || ''); } catch (e) { poso = w.posoInput || ''; }
+        if (c && c.drug) {
+          dci = (c.drug.s || []).map(function (x) { return x.n + (x.d ? ' ' + x.d : ''); }).join(' + ');
+          if (c.boxes) qtyText = c.boxes + ' boîte' + (c.boxes > 1 ? 's' : '') + (c.drug.pres && c.drug.pres.label ? ' (' + c.drug.pres.label + ')' : '');
+        }
+      }
+      return { id: w.id, kind: 'free', label: (c && c.drug && c.drug.name) || w.name || w.label || '', dci: dci, posoText: poso, duration: w.kind === 'free' ? (w.duration || '') : '', condition: w.condition || '', qtyText: qtyText, boxes: w.boxes, instructions: w.instructions || '', ald: !!w.ald };
+    }).filter(function (l) { return l.label; });
+    box.textContent = '';
+    box.append(h('div', { class: 'rx-preview-ttl' }, 'Ordonnance en cours'));
+    if (!lines.length) { box.append(h('p', { class: 'empty' }, 'Les médicaments ajoutés à gauche apparaissent ici, ligne après ligne.')); return; }
+    const sheet = printSheet({ id: 'live', date: ED.work.date, validity: ED.work.validity, number: '', lines: lines });
+    sheet.classList.add('show-preview', 'live');
+    box.append(sheet);
   }
 
   function updateSummary() {
@@ -815,7 +842,9 @@
   function editor() {
     const p = state.patient;
     const wrap = h('div', { class: 'rx-editor' });
+    const left = h('div', { class: 'rx-left' });
     ED.refs = {};
+    ED.refs.liveBox = h('aside', { class: 'rx-preview', 'aria-label': 'Ordonnance en cours' });
     ED.preview = null;
     const date = h('input', { type: 'date', 'aria-label': 'Date de l\'ordonnance' });
     date.value = ED.work.date;
@@ -861,7 +890,7 @@
         ED.work = null; state.rxOpen = null; A.renderContent(); A.renderTabs();
       });
     } }, 'Supprimer le brouillon');
-    wrap.append(
+    left.append(
       h('div', { class: 'row-actions' }, back, h('span', { class: 'spacer' }), del),
       h('h3', null, 'Nouvelle ordonnance'),
       h('div', { class: 'grid' },
@@ -890,6 +919,7 @@
         h('button', { type: 'button', class: 'btn small', onClick: function () { addFree(''); } }, '+ Ligne libre'),
         h('button', { type: 'button', class: 'btn small', onClick: importHabitual }, 'Reprendre le traitement habituel')),
       h('div', { class: 'rx-summary' }, status, h('span', { class: 'spacer' }), saved, validate));
+    wrap.append(h('div', { class: 'rx-split' }, left, ED.refs.liveBox));
     renderEditorLines();
     updateSummary();
     previewLater();
@@ -900,7 +930,7 @@
   /* ---------- Ordonnance validée : lecture, impression, renouvellement ---------- */
   function lineLines(l) {
     if (l.kind === 'free') {
-      return { name: l.label, dci: '', poso: [l.posoText, l.duration ? '(' + l.duration + ')' : '', l.condition].filter(Boolean).join(' '), qty: l.boxes ? l.boxes + ' boîte' + (l.boxes > 1 ? 's' : '') : '', instr: l.instructions };
+      return { name: l.label, dci: l.dci || '', poso: [l.posoText, l.duration ? '(' + l.duration + ')' : '', l.condition].filter(Boolean).join(' '), qty: l.qtyText || (l.boxes ? l.boxes + ' boîte' + (l.boxes > 1 ? 's' : '') : ''), instr: l.instructions };
     }
     const dci = (l.drug.s || []).map(function (s) { return s.n + (s.d ? ' ' + s.d : ''); }).join(' + ');
     const qty = l.boxes ? l.boxes + ' boîte' + (l.boxes > 1 ? 's' : '') + (l.drug.pres && l.drug.pres.label ? ' (' + l.drug.pres.label + ')' : '') : '';

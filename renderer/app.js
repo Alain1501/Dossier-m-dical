@@ -900,9 +900,19 @@
     btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
   }
 
+  /* Les volets s'ouvrent au survol de la souris et se ferment quand on la quitte (un clic les fixe) */
+  let voletTimer = null, voletPinned = false;
+  function voletLeave() { clearTimeout(voletTimer); if (voletPinned) return; voletTimer = setTimeout(function () { closeVolet(); }, 300); }
+  function voletEnter(kind, btn) {
+    clearTimeout(voletTimer);
+    if (state.volet === kind) return;
+    voletPinned = false; closeVolet(); toggleVolet(kind, btn);
+    if (ui.volet) { ui.volet.addEventListener('mouseenter', function () { clearTimeout(voletTimer); }); ui.volet.addEventListener('mouseleave', voletLeave); }
+  }
   function pill(label, count, kind, tone, extra) {
     const b = h('button', { type: 'button', class: 'pill' + (tone ? ' ' + tone : ''), 'aria-expanded': 'false', 'data-volet': kind,
-      onClick: function (e) { e.stopPropagation(); toggleVolet(kind, b); } },
+      onClick: function (e) { e.stopPropagation(); if (state.volet === kind && !voletPinned) { voletPinned = true; return; } voletPinned = false; toggleVolet(kind, b); },
+      onMouseenter: function () { voletEnter(kind, b); }, onMouseleave: voletLeave },
       h('span', { class: 'pill-l' }, label), h('span', { class: 'pill-n' }, count));
     if (extra) b.title = extra;
     return b;
