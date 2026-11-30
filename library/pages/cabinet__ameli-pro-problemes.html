@@ -1,0 +1,93 @@
+
+          <p class="lead mb-5">Les problèmes de connexion à <em>Ameli Pro</em> sont courants et peuvent provenir de différents dysfonctionnements. Cet article vise à identifier et corriger des problèmes courants occasionnés par l’ordinateur du médecin.</p>
+
+
+<div class="card card-body card-primary-action rounded-lg d-inline-flex flex-row mw-248 mb-4 my-5">
+  
+  <div>
+    <h3 class="typography-body-2 font-weight-bold"><a href="#" class="stretched-link text-reset" data-lib="cabinet/lecteurs-carte-vitale">Article lié: Lecteurs de carte CPS</a></h3>
+    
+  </div>
+</div>
+<h2 id="les-logiciels-et-certificats-à-installer-sur-lordinateur-du-médecin">Les logiciels et certificats à installer sur l’ordinateur du médecin</h2>
+<p>Ameli Pro et tous les services en ligne proposant une connexion avec la carte CPS ont plusieurs pré-requis:</p>
+<ul>
+<li>Des lecteurs de carte à puces ou un lecteur Sesam-vitale</li>
+<li>Les services de carte à puce activés sous Windows ou MacOS<br>
+Sous Windows: taper <code>services.msc</code> dans le menu démarrer, vérifier que le service “Carte à puce” a bien pour “Type de démarrage”: <code>Automatique</code></li>
+<li>Installer <strong>ATSAM</strong> (liens plus bas)</li>
+<li>Pour lire la <strong>carte vitale</strong> depuis le navigateur internet, l’extension officielle “Lecture Carte Vitale” est nécessaire (<a href="https://chrome.google.com/webstore/detail/lecture-carte-vitale/kpjpglcbcgnblkigbedgaoegjbifejka?hl=fr" data-ext="1">navigateur Chrome/Edge</a> ou <a href="https://addons.mozilla.org/fr/firefox/addon/lecture-carte-vitale/" data-ext="1">Firefox</a>)</li>
+</ul>
+
+
+<div class="data-table" tabindex="0" role="region" aria-labelledby="caption-1">
+<table class="table ">
+  <caption id="caption-1">
+    <strong>Tableau 1.</strong> Logiciels nécessaires pour faire le fonctionnement de la carte CPS sur l’ordinateur du médecin.
+  </caption>
+  <thead>
+      <tr>
+          <th scope="col">Logiciel</th>
+          <th scope="col" data-style="text-align: right">Version</th>
+          <th scope="col">Téléchargement</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <th scope="row">ATSAM (Windows)</th>
+          <td data-style="text-align: right">4.67.03</td>
+          <td><a href="https://e.pcloud.link/publink/show?code=XZbXzNZEaVjeIPHBUu8Msy5TtGGBRu2hu37" data-ext="1">Lien</a></td>
+      </tr>
+      <tr>
+          <th scope="row">ATSAM (MacOS)</th>
+          <td data-style="text-align: right">4.67.02</td>
+          <td><a href="https://e.pcloud.link/publink/show?code=XZQXzNZDd1cvTwy0J7fOKN9l3DaIQb43VsV" data-ext="1">Lien</a></td>
+      </tr>
+      <tr>
+          <th scope="row">Cryptolib CPS (Windows)</th>
+          <td data-style="text-align: right">5.2.6</td>
+          <td><a href="https://esante.gouv.fr/sites/default/files/media/document/CryptolibCPS-5.2.6_x64.msi" data-ext="1">Lien</a></td>
+      </tr>
+  </tbody>
+</table>
+</div><h3 id="atsam">ATSAM</h3>
+<p>
+
+<picture>
+<img src="../library/img/logos/atsam.webp" alt="Logo du logiciel ATSAM" loading="lazy" decoding="async" class="img-fluid" data-style="width: 100px;">
+</picture></p>
+<p>Le paquet ATSAM de l’Assurance Maladie installe: Cryptolib CPS (mais pas la dernière version), certificats pour la carte à puce), SrvSVCNAM (connexion aux services Ameli Pro), AmeliPro Connect (voir plus bas) et DiagAM (diagnostic des erreurs de connexion aux services Ameli Pro).</p>
+<p class="alert alert-info">Les fichiers mentionnés peuvent également être téléchargés depuis <a href="https://espacepro.ameli.fr/inscription/#/aide" data-ext="1">la page dédiée d’Ameli Pro</a>. Ou depuis l’accueil Ameli Pro, aller au pied de page &gt; Configuration.</p>
+<h3 id="amelipro-connect">AmeliPro Connect</h3>
+<p>Pour éviter ces conflits de navigateur internet, l’Assurance Maladie propose <strong>AmeliPro Connect</strong>, un navigateur internet indépendant pour la connexion à ses services du portail Ameli Pro.</p>
+<p>Il est installé avec le paquet <em>ATSAM</em> (voir <em>Les logiciels et certificats à installer</em>).</p>
+<h2 id="diagnostiquer-son-ordinateur">Diagnostiquer son ordinateur</h2>
+<p>En cas de problème de connexion, lancer le logiciel <strong><a href="https://espacepro.ameli.fr/inscription/#/aide%23diagam" data-ext="1">DiagAM</a></strong> de l’Assurance Maladie.</p>
+<p>
+
+<picture>
+<img src="../library/img/logos/diagam.webp" alt="Logo du logiciel DiagAM" loading="lazy" decoding="async" class="img-fluid" data-style="width: 248px;">
+</picture></p>
+<p>Une évaluation des modules et certificats vitaux permet normalement de relever une erreur et permettre de télécharger le composant corrompu pour le réparer.</p>
+<p>Si le logiciel <em>DiagAM</em> est introuvable, il faut réinstaller le paquet <em>ATSAM</em> de l’Assurance Maladie (voir <em>Les logiciels et certificats à installer</em>).</p>
+
+          <nav class="mt-xl d-flex flex-wrap justify-content-evenly d-print-none">
+            <div class="card card-list mw-248 my-2">
+              <figure class="figure-img-nav" data-style="background-color: var(--bg-cabinet-hex)">
+                <img src="../library/img/cabinet/traduction-medecin.webp" width="1200" height="750" alt="Illustration de Les outils de traduction pour les consultations médicales avec des patients étrangers" class="card-img-top card-img-nav" loading="lazy">
+              </figure>
+              <div class="card-header d-flex flex-column">
+                <span class="card-subtitle mb-2">Article suivant</span>
+                <a class="card-title stretched-link text-reset" href="#" data-lib="cabinet/traduction-medecin">Les outils de traduction pour les consultations médicales avec des patients étrangers</a>
+              </div>
+            </div>
+            <div class="card card-list mw-248 my-2">
+              <figure class="figure-img-nav" data-style="background-color: var(--bg-cabinet-hex)">
+                <img src="../library/img/cabinet/terminal-paiement-electronique.webp" width="1200" height="685" alt="Illustration de Comparatif des terminaux de paiement électroniques pour les médecins généralistes" class="card-img-top card-img-nav" loading="lazy">
+              </figure>
+              <div class="card-header d-flex flex-column">
+                <span class="card-subtitle mb-2">Article précédent</span>
+                <a class="card-title stretched-link text-reset" href="#" data-lib="cabinet/terminal-paiement-electronique">Comparatif des terminaux de paiement électroniques pour les médecins généralistes</a>
+              </div>
+            </div></nav>
+        

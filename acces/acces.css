@@ -1,0 +1,16 @@
+:root { --bg:#f4f6f9; --panel:#fff; --ink:#16202c; --muted:#5b6878; --line:#dde3ea; --brand:#1d6fa5; --danger:#b3261e; --ok:#1d7a46; --warn:#8a5a00; --warn-soft:#fff3d6; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12171d; --panel:#1b222b; --ink:#e7ecf2; --muted:#9aa7b6; --line:#2d3743; --brand:#5aa9dd; --danger:#ff8b82; --ok:#6fd09a; --warn:#f0c46b; --warn-soft:#3a2f12; color-scheme: dark; } }
+* { box-sizing: border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width: 520px; margin: 6vh auto; padding: 0 16px; } main.large { max-width: 980px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:22px; }
+h1 { font-size:22px; margin:0 0 6px; } h2 { font-size:17px; margin:18px 0 8px; } p { margin:6px 0; } .sub { color:var(--muted); font-size:13px; }
+label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+input, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:7px; background:var(--panel); color:var(--ink); font:inherit; }
+button, .btn { font:inherit; padding:9px 14px; border-radius:7px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; }
+button.primary { background:var(--brand); border-color:var(--brand); color:#fff; } button.danger { color:var(--danger); border-color:var(--danger); } button:disabled { opacity:.5; cursor:default; }
+button.link { border:0; background:none; color:var(--brand); padding:4px 0; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px; } .msg { margin:12px 0; padding:10px 12px; border-radius:7px; background:var(--warn-soft); color:var(--warn); } .msg.err { color:var(--danger); background:transparent; border:1px solid var(--danger); } .msg.ok { color:var(--ok); background:transparent; border:1px solid var(--ok); }
+table { width:100%; border-collapse:collapse; font-size:14px; } th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-weight:600; font-size:12px; }
+.chip { display:inline-block; padding:1px 8px; border-radius:10px; border:1px solid var(--line); font-size:12px; } .tabs { display:flex; gap:6px; margin:10px 0; flex-wrap:wrap; }
+.tabs button.on { background:var(--brand); color:#fff; border-color:var(--brand); } [hidden] { display:none !important; }
+footer { text-align:center; color:var(--muted); font-size:12px; margin:16px; } footer a { color:var(--muted); }

@@ -1,0 +1,137 @@
+
+          <p class="lead"><strong>RecoMédicales</strong> vous facilite la création d’un contrat de remplacement de médecin généraliste d’après le modèle officiel du Conseil de l’Ordre (CNOM).</p>
+<h2 class="mt-5" id="générer-et-éditer-un-contrat-de-remplacement-pour-le-médecin-généraliste">Générer et éditer un contrat de remplacement pour le médecin généraliste</h2>
+<p>Créer un contrat de remplacement pour le médecin libéral depuis le navigateur web. Le médecin remplacé l’envoie ensuite à son Conseil départemental de l’Ordre (<a href="https://www.conseil-national.medecin.fr/contacts-ordre-des-medecins" data-ext="1">annuaire des CDOM</a>).</p>
+
+  <blockquote class="alert alert-info">
+    <p>Aucune donnée n’est transmise (comme partout ailleurs sur <strong>RecoMédicales</strong>)</p>
+  </blockquote>
+
+<div id="form-section">
+  <div class="card">
+      <div class="card-body">
+        <form id="contratForm">
+          <div class="row">
+            <!-- Médecin Remplacé -->
+            <div class="col-12">
+              <h5 class="text-secondary mb-4">Médecin Remplacé</h5>
+              <div class="form-group floating-label textfield-box form-ripple">
+                <label for="nomRemplace">Prénom et Nom</label>
+                <input type="text" class="form-control" id="nomRemplace" autocomplete="on" required="">
+              </div>
+              <div class="form-group">
+                <label for="adresseCabinet">Adresse complète du cabinet</label>
+                <textarea class="form-control" id="adresseCabinet" name="adresseCabinet" rows="3" autocomplete="on" required=""></textarea>
+              </div>
+              <div class="form-group floating-label textfield-box form-ripple w-50">
+                <label for="numOrdreRemplace">RPPS</label>
+                <input type="text" class="form-control" id="numOrdreRemplace" inputmode="numeric" pattern="[0-9]{11}" aria-label="RPPS à 11 chiffres" maxlength="11" required="">
+              </div>
+              <small class="form-text">Le RPPS a 11 chiffres</small>
+            </div>
+            <!-- Remplaçant -->
+            <div class="col-12">
+              <hr class="my-4">
+              <h5 class="text-secondary mb-4">Médecin remplaçant</h5>
+              <div class="form-group floating-label textfield-box">
+                <label for="statutRemplacant">Statut</label>
+                <select class="form-control" id="statutRemplacant">
+                  <option value="medecin">Médecin inscrit au Tableau</option>
+                  <option value="etudiant">Étudiant avec licence de remplacement</option>
+                </select>
+              </div>
+              <div class="form-group floating-label textfield-box">
+                <label for="nomRemplacant">Prénom et Nom</label>
+                <input type="text" class="form-control" id="nomRemplacant" required="">
+              </div>
+              <div class="form-group floating-label textfield-box" id="champsLicence" data-style="display: none;">
+                <label for="numLicence">Numéro de Licence de remplacement</label>
+                <input type="text" class="form-control" id="numLicence">
+              </div>
+              <div class="form-group floating-label textfield-box" id="champsOrdre" data-style="display: flex;">
+                <label for="numOrdreRemplacant">RPPS</label>
+                <input type="text" class="form-control" id="numOrdreRemplacant" required="" inputmode="numeric" pattern="[0-9]{11}" aria-label="RPPS à 11 chiffres" maxlength="11">
+              </div>
+              <div class="form-group floating-label textfield-box">
+                <label for="adresseRemplacant">Adresse du remplaçant</label>
+                <input type="text" class="form-control" id="adresseRemplacant" required="">
+              </div>
+              <div class="form-group floating-label textfield-box w-50">
+                <label for="numUrssaf">Siret</label>
+                <input type="text" class="form-control" id="numUrssaf" required="" inputmode="numeric" pattern="[0-9]{14}" maxlength="14">
+                <small class="form-text">Le numéro URSSAF a 14 chiffres</small>
+              </div>
+            </div>
+          </div>
+          <!-- Conditions -->
+          <div class="row">
+            <div class="col-12">
+              <hr class="my-4">
+              <h5 class="text-secondary mb-4">Conditions</h5>
+              <div class="form-group">
+                <label for="periodeRemplacement">Période(s) de remplacement</label>
+                <textarea class="form-control" id="periodeRemplacement" name="periodeRemplacement" rows="3" placeholder="Ex: Du 1er au 15 août 2026, ou tous les mercredis de l'année 2026..." required=""></textarea>
+              </div>
+              <div class="d-flex">
+                <div class="form-group floating-label textfield-box w-50 mr-3">
+                  <label for="dateContrat">Fait le</label>
+                  <input type="date" class="form-control" id="dateContrat" required="">
+                </div>
+                <div class="form-group floating-label textfield-box w-50">
+                  <label for="tauxRetrocession">Rétrocession (%)</label>
+                  <input type="number" class="form-control" id="tauxRetrocession" min="10" max="100" required="">
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-lg px-4 mr-2">Générer le contrat</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+  </div>
+</div>
+<!-- SECTION CONTRAT (Cachée par défaut) -->
+<div id="resultatContrat" class="card card-body border shadow-none" data-style="display: none;">
+    <!-- Boutons déplacés en haut -->
+    <div class="action-buttons mb-4 text-center">
+        <button class="btn btn-primary mr-2"><svg class="mr-2" aria-hidden="true" height="24" viewBox="0 0 24 24" width="24" fill="#fff"><path d="M19 8h-1V3H6v5H5c-1.66.0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 12v2H8v-4h8v2zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55.0 1 .45 1 1v4h-2z"></path><circle cx="18" cy="11.5" r="1"></circle></svg> Imprimer le contrat</button>
+        <button class="btn btn-outline-primary"><svg class="svg-primary mr-2" height="24px" viewBox="0 -960 960 960" width="24px"><path aria-hidden="true" d="m720-120 160-160-56-56-64 64v-167h-80v167l-64-64-56 56 160 160ZM560 0v-80h320V0H560ZM240-160q-33 0-56.5-23.5T160-240v-560q0-33 23.5-56.5T240-880h280l240 240v121h-80v-81H480v-200H240v560h240v80H240Zm0-80v-560 560Z"></path></svg> Exporter en Word (.docx)</button>
+    </div>
+    <hr class="mb-4">
+    <div id="contenuContrat" class="text-justify"></div>
+</div>
+
+
+  <blockquote>
+    <p>Fait avec ❤️ par Jean-Baptiste Fron</p>
+
+  </blockquote>
+
+<h2 class="mt-5" id="source">Source</h2>
+<ul>
+<li><a href="https://www.conseil-national.medecin.fr/documents-demarches/documents-types-medecins/cabinet-carriere/modeles-contrats" data-ext="1">Conseil national de l’Ordre des médecins. Modèles de contrats. 16/10/2023.</a></li>
+</ul>
+
+          <nav class="mt-xl d-flex flex-wrap justify-content-evenly d-print-none">
+            <div class="card card-list mw-248 my-2">
+              <figure class="figure-img-nav" data-style="background-color: var(--bg-cabinet-hex)">
+                <img src="../library/img/cabinet/colleges-enseignants-medecine.webp" width="1200" height="750" alt="Illustration de Livres des Collèges des enseignants de médecine gratuits" class="card-img-top card-img-nav" loading="lazy">
+              </figure>
+              <div class="card-header d-flex flex-column">
+                <span class="card-subtitle mb-2">Article suivant</span>
+                <a class="card-title stretched-link text-reset" href="#" data-lib="cabinet/colleges-enseignants-medecine">Livres des Collèges des enseignants de médecine gratuits</a>
+              </div>
+            </div>
+            <div class="card card-list mw-248 my-2">
+              <figure class="figure-img-nav" data-style="background-color: var(--bg-cabinet-hex)">
+                <img src="../library/img/cabinet/agences-regionales-sante-ars.webp" width="1200" height="732" alt="Illustration de Les coordonnées des Agences Régionales de Santé (ARS)" class="card-img-top card-img-nav" loading="lazy">
+              </figure>
+              <div class="card-header d-flex flex-column">
+                <span class="card-subtitle mb-2">Article précédent</span>
+                <a class="card-title stretched-link text-reset" href="#" data-lib="cabinet/agences-regionales-sante-ars">Les coordonnées des Agences Régionales de Santé (ARS)</a>
+              </div>
+            </div></nav>
+        

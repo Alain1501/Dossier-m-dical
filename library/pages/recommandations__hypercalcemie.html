@@ -1,0 +1,315 @@
+
+                
+                <section class="alert alert-secondary alert-summary">
+  <h2 class="typography-overline">Résumé des recommandations pour le généraliste</h2>
+<ul>
+<li>L’hypercalcémie est une calcémie vraie supérieure à 2,6 mmol/L (ou 10,4 mg/dL) ou une calcémie ionisée supérieure à 1,30 mmol/L (5,2 mg/dL)</li>
+<li>Le dosage de la calcémie doit toujours être accompagné du dosage de l’albuminémie pour le calcul de la calcémie corrigée (voir section dédiée), et/ou doser la calcémie ionisée (non remboursée en ville)</li>
+<li>Devant une hypercalcémie, la présence de symptômes, une suspicion de malignité ou l’absence d’électrocardiogramme au cabinet impose la réalisation du bilan initial en urgence (ECG ++) voire l’appel du SAMU</li>
+<li>La prise en charge de l’hypercalcémie est urgente si elle est sévère (&gt; 3 mmol/L ou symptomatique) et le traitement est à la fois symptomatique (hyperhydratation, biphosphonates IV) et étiologique</li>
+<li>Le bilan initial de l’hypercalcémie vraie comporte: PTH, phosphorémie et fonction rénale</li>
+<li>Un avis spécialisé (néphrologie ou en endocrinologie) est souvent nécessaire</li>
+</ul>
+<p>Articles liés: <a href="#" data-lib="recommandations/hypocalcemie">hypocalcémie</a></p>
+</section>
+<section>
+<h2 id="définition">
+  
+  <button type="button" data-toggle="collapse" data-target="#définition-b" aria-expanded="false" aria-controls="définition-b">Définition</button>
+</h2>
+<div class="collapse multi-collapse d-print-block " id="définition-b">
+<dl>
+<dt>Hypercalcémie</dt>
+<dd>Calcémie supérieure à 2,6 mmol/L (10,4 mg/dL, pour une albuminémie de 40 g/L) ou de <strong>calcémie ionisée &gt; 1,30 mmol/L</strong> (5,2 mg/dL).</dd>
+<dd>Elle est <strong>sévère</strong> au-delà de 3 mmol/L et est une urgence thérapeutique.</dd>
+<dd>Une calcémie ionisée &gt; 1,3 mmol/L est toujours pathologique mais la calcémie totale est influencée par l’albuminémie. Le principal réservoir de calcium est osseux.</dd>
+</dl>
+<p>En contexte de malignité, l’hypercalcémie est <strong>légère</strong> (&lt; 3 mmol/L), <strong>modérée</strong> ou <strong>sévère</strong> (&gt; 3,5 mmol/L).</p>
+
+
+<div class="data-table" tabindex="0" role="region" aria-labelledby="caption-1">
+<table class="table ">
+  <caption id="caption-1">
+    <strong>Tableau 1.</strong> Seuils de l’hypercalcémie selon différentes sociétés savantes.
+  </caption>
+  <thead>
+      <tr>
+          <th scope="col">Hypercalcémie</th>
+          <th scope="col" data-style="text-align: center">Seuil (&gt; mmol/L)</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <th scope="row">ERC 2025</th>
+          <td data-style="text-align: center">2,6</td>
+      </tr>
+      <tr>
+          <th scope="row">SFE/AFCE 2024</th>
+          <td data-style="text-align: center">2,5</td>
+      </tr>
+  </tbody>
+</table>
+</div><h3 id="abréviations">Abréviations</h3>
+<dl class="dl-inline">
+<dt>PTH</dt>
+<dd>parathormone</dd>
+</dl>
+</div>
+</section>
+<section>
+<h2 id="calcul-de-la-calcémie-corrigée">
+  
+  <button type="button" data-toggle="collapse" data-target="#calcul-de-la-calcémie-corrigée-b" aria-expanded="false" aria-controls="calcul-de-la-calcémie-corrigée-b">Calcul de la calcémie corrigée</button>
+</h2>
+<div class="collapse multi-collapse d-print-block " id="calcul-de-la-calcémie-corrigée-b">
+
+  <blockquote class="alert alert-warning">
+    <p>« … une calcémie ionisée supérieure à 1,3 mmol/L est toujours pathologique (hypercalcémie vraie). » – <em>CUEN 2025</em></p>
+  </blockquote>
+
+<p>Le calcul de la <strong>calcémie corrigée</strong> (valeur de la calcémie totale si l’albuminémie était normale) est systématique pour corriger une fausse hypocalcémie liée à une hypoalbuminémie. Le calcul est inutile lorsque l’on dispose de la <strong>calcémie ionisée</strong> (non remboursée en ville – 29 €).</p>
+<div class="card-body card-util rounded-lg border my-5">
+  <div class="d-block d-lg-flex form-corrected">
+    <div class="form-group floating-label textfield-box form-ripple flex-grow-1 mr-3">
+      <label for="input-calcemia">Calcémie</label>
+      <input class="form-control" id="input-calcemia" type="number" min="0" max="50" step="0.01">
+      <small class="form-text">En mmol/L</small>
+    </div>
+    <div class="form-group floating-label textfield-box form-ripple flex-grow-1 mr-3">
+      <label for="input-albumine">Albuminémie</label>
+      <input class="form-control" id="input-albumine" type="number" min="10" max="100" step="0.1">
+      <small class="form-text">En g/L</small>
+    </div>
+    <div>
+      <label for="input-corrected">Calcémie corrigée</label>
+      <input class="form-control" id="input-corrected" type="text" placeholder="Préciser les valeurs" readonly="">
+    </div>
+  </div>
+</div>
+
+</div>
+</section>
+<section>
+<h2 id="étiologies-de-lhypercalcémie">
+  
+  <button type="button" data-toggle="collapse" data-target="#étiologies-de-lhypercalcémie-b" aria-expanded="false" aria-controls="étiologies-de-lhypercalcémie-b">Étiologies de l’hypercalcémie</button>
+</h2>
+<div class="collapse multi-collapse d-print-block " id="étiologies-de-lhypercalcémie-b">
+
+  <blockquote class="alert alert-info">
+    <p>90 % des hypercalcémies sont <strong>malignes</strong> ou liées à une <strong>hyperparathyroïdie primaire</strong>.</p>
+  </blockquote>
+
+<p>Principales étiologies d’hypercalcémie:</p>
+<ol>
+<li><strong><a href="#" data-lib="recommandations/hyperparathyroidie-primaire">Hyperparathyroïdie primaire</a></strong>: une augmentation de la production de la parathormone (PTH) du fait d’un adénome ou d’une hyperplasie induit une augmentation du calcium
+<ul>
+<li>Adénome parathyroïdien</li>
+<li>Hyperplasie des glandes parathyroïdes</li>
+</ul>
+</li>
+<li>Hyperparathyroïdie secondaire: une cause externe à la parathyroïde cause une augmentation de la production de la PTH (la parathyroïde est saine)
+<ul>
+<li><a href="#" data-lib="recommandations/insuffisance-renale-chronique">Insuffisance rénale chronique</a></li>
+<li><a href="#" data-lib="recommandations/vitamine-d">Déficit en vitamine D</a></li>
+</ul>
+</li>
+<li><strong>Hypercalcémie par métastases</strong> ou syndrome paranéoplasique (PTHrp). Les plus fréquentes sont:
+<ul>
+<li><a href="#" data-lib="recommandations/cancer-sein">Cancer du sein</a></li>
+<li><a href="#" data-lib="recommandations/cancer-poumon">Carcinome bronchique</a></li>
+<li><a href="#" data-lib="recommandations/cancer-rein">Cancer du rein</a></li>
+<li><a href="#" data-lib="recommandations/cancer-thyroide">Cancer de la thyroïde</a></li>
+<li><a href="#" data-lib="recommandations/cancer-testicule">Cancer du testicule</a></li>
+<li>Myélome multiple</li>
+</ul>
+</li>
+<li>Hypercalcémie d’autre origine osseuse
+<ul>
+<li>Sarcoïdose</li>
+<li><a href="#" data-lib="recommandations/hyperthyroidie">Thyrotoxicose</a></li>
+<li>Immobilisation prolongée<br>
+Diminution de la mobilité entraînant une libération accrue de calcium des os.</li>
+</ul>
+</li>
+<li>Iatrogénie<br>
+Vitamine A, <a href="#" data-lib="recommandations/vitamine-d">vitamine D</a>, diurétiques thiazidiques, lithium, digitaliques.</li>
+<li>Post-rhabdomyolyse</li>
+</ol>
+</div>
+</section>
+<section>
+<h2 id="clinique">
+  
+  <button type="button" data-toggle="collapse" data-target="#clinique-b" aria-expanded="false" aria-controls="clinique-b">Clinique</button>
+</h2>
+<div class="collapse multi-collapse d-print-block " id="clinique-b">
+
+  <blockquote class="alert alert-warning">
+    <p>« L’hypercalcémie sévère symptomatique est une urgence thérapeutique. » – <em>CUEN 2025</em></p>
+  </blockquote>
+
+<p>L’hypercalcémie est le plus souvent <strong>asymptomatique</strong> lorsqu’elle est modérée.</p>
+<p>Signes et symptômes de l’<strong>hypercalcémie aiguë</strong> (le plus souvent &gt; 3 mmol/L):</p>
+<ul>
+<li>AEG: fatigue, anorexie, amaigrissement</li>
+<li>Troubles digestifs
+<ul>
+<li>Anorexie</li>
+<li>Nausées et vomissements</li>
+<li>Douleurs abdominales</li>
+<li><a href="#" data-lib="recommandations/constipation">Constipation</a></li>
+<li><a href="#" data-lib="recommandations/pancreatite-aigue">Pancréatite aiguë</a></li>
+</ul>
+</li>
+<li>Troubles neuropsychiques
+<ul>
+<li>Troubles cognitifs ou de l’humeur</li>
+<li>Confusion voir hallucinations et coma</li>
+<li>Faiblesse musculaire</li>
+<li>Déficit sensitif ou moteur</li>
+</ul>
+</li>
+<li>Troubles cardiaques
+<ul>
+<li><a href="#" data-lib="recommandations/hypertension-arterielle">Hypertension artérielle</a></li>
+<li>Troubles du rythme cardiaque (raccourcissement du QT)</li>
+</ul>
+</li>
+<li>Déshydratation
+<ul>
+<li>Polyuro-polydipsie rénale</li>
+<li>Déshydratation extracellulaire</li>
+<li><a href="#" data-lib="recommandations/insuffisance-renale-aigue">Insuffisance rénale aiguë</a></li>
+</ul>
+</li>
+</ul>
+<p>Signes et symptômes et symptômes de l’<strong>hypercalcémie chronique</strong>:</p>
+<ul>
+<li>Lithiases rénales</li>
+<li><a href="#" data-lib="recommandations/insuffisance-renale-chronique">Insuffisance rénale chronique</a></li>
+<li>Troubles cardiovasculaires (dépôts calciques sur les coronaires, valves et fibres myocardiques)</li>
+</ul>
+<p>Autres éléments à rechercher à l’interrogatoire:</p>
+<ul>
+<li>Antécédents: décubitus prolongé, cancer, lithiases urinaires</li>
+<li>Antécédents familiaux</li>
+<li>Traitements en cours et automédication: vitamines A et D, diurétiques thiazidiques, lithium, digitaliques</li>
+<li>Toxiques</li>
+<li>Calcémies antérieures</li>
+<li>Symptômes</li>
+</ul>
+</div>
+</section>
+<section>
+<h2 id="examens-complémentaires">
+  
+  <button type="button" data-toggle="collapse" data-target="#examens-complémentaires-b" aria-expanded="false" aria-controls="examens-complémentaires-b">Examens complémentaires</button>
+</h2>
+<div class="collapse multi-collapse d-print-block " id="examens-complémentaires-b">
+
+  <blockquote class="alert alert-info">
+    <p>« Le bilan d’une hypocalcémie doit donc toujours comporter un dosage du calcium ionisé et un dosage d’albuminémie. » – <em>CUEN 2025</em> (voir <em>Calcul de la calcémie corrigée</em>)</p>
+  </blockquote>
+
+<div class="alert alert-warning mb-4"><h3 id="bilan-dune-hypercalcémie-en-urgence">Bilan d’une hypercalcémie en urgence</h3>
+<p>À défaut de disposer des premiers résultats rapidement (calcémie ionisée ou albuminémie pour une calcémie vraie et ECG), le bilan doit être réalisé aux <em>Urgences</em>.</p>
+<p>Le bilan de l’hypercalcémie est <strong>urgent</strong>:</p>
+<ul>
+<li>Calcémie ionisée et/ou albuminémie pour le calcul de la calcémie corrigée</li>
+<li>Ionogramme sanguin</li>
+<li>Créatininémie, DFG</li>
+<li><strong>Électrocardiogramme</strong> (ECG) urgent<br>
+Si hypercalcémie sévère &gt; 3 mmol/L selon <em>CUEN</em>.</li>
+</ul>
+</div>
+<h3 id="bilan-étiologique">Bilan étiologique</h3>
+<p>PTH sérique (normale: 15-65 pg/mL) et phosphatémie (phosphate sérique).</p>
+<ul>
+<li>Si PTH haute ou normale: calciurie des 24 heures</li>
+<li>Si PTH basse
+<ul>
+<li>25 OH vitamine D, 1,25 OH vitamine D</li>
+<li>TSH</li>
+<li><a href="#" data-lib="recommandations/electrophorese-proteines-seriques">Électrophorèse des protéines sériques</a></li>
+<li>Protéinurie et électrophorèse des protéines urinaires</li>
+<li>NFS</li>
+<li>TSH, ECA</li>
+<li>CRP</li>
+</ul>
+</li>
+<li>± Dosage des digitaliques</li>
+</ul>
+<p>Des examens supplémentaires d’imagerie (scintigraphie osseuse ou IRM), peuvent être nécessaires.</p>
+<h3 id="anomalies-ecg-de-lhypercalcémie">Anomalies ECG de l"hypercalcémie</h3>
+<p>Anomalies observables à l’électrocardiogramme lors d’une hypercalcémie:</p>
+<ul>
+<li>Tachycardie sinusale</li>
+<li>Raccourcissement de l’espace QT</li>
+<li>Onde T plate</li>
+<li>Allongement de l’espace PR</li>
+<li>Troubles du rythme</li>
+</ul>
+
+  <blockquote>
+    <p>Moyen mnémotechnique bien connu: « Ta raquette plate perd son rythme ».</p>
+
+  </blockquote>
+
+<p><a href="https://www.e-cardiogram.com/hypercalcemie/" data-ext="1">L’ECG de l’hypercalcémie - e-cardiogram</a></p>
+</div>
+</section>
+<section>
+<h2 id="traitement">
+  
+  <button type="button" data-toggle="collapse" data-target="#traitement-b" aria-expanded="false" aria-controls="traitement-b">Traitement</button>
+</h2>
+<div class="collapse multi-collapse d-print-block " id="traitement-b">
+
+  <blockquote class="alert alert-warning">
+    <p>La prise en charge de l’hypercalcémie sévère (&gt; 3 mmol/L) est une urgence vitale.</p>
+  </blockquote>
+
+<p>Le traitement de l’hypercalcémie est étiologique avec des mesures complémentaires possibles (hyperhydratation, diurétiques de l’anse furosémide 1 mg/kg IV, hydrocortisone 200-300 mg IV, pamidronate 30-90 mg IV, dénosumab, calcitonine).</p>
+</div>
+</section>
+<section>
+<h2 id="prise-en-charge-de-lhypercalcémie">
+  
+  <button type="button" data-toggle="collapse" data-target="#prise-en-charge-de-lhypercalcémie-b" aria-expanded="true" aria-controls="prise-en-charge-de-lhypercalcémie-b">Prise en charge de l’hypercalcémie</button>
+</h2>
+<div class="collapse multi-collapse d-print-block show" id="prise-en-charge-de-lhypercalcémie-b">
+<figure data-style="text-align: center">
+  <pre class="mermaid">graph TB
+  hypercalcémie["<b>Hypercalcémie</b><br>—<br>Calcémie &gt; 2,6 mmol/L"] -- Albumine couplée --&gt; corrigée("- Calcul de la <br>calcémie corrigée<br>- Clinique") -- "CaCorr 2,6-3 et<br>asymptomatique" --&gt; ambulatoire("<b>Bilan ambulatoire</b><br>—<br>- Antécédents<br>- Traitements<br>- Calcémies antérieures") --&gt; bilan("PTH, phosphate") -- "PTH ↑<br>ou normale" --&gt; calciurie(Calciurie des 24h) --&gt; endocrinologue(Endocrinologue)
+  bilan -- PTH ↓ --&gt; complémentaire("- PTHrp<br>- 25 OH vitD<br>- 1, 25 OH vitD<br>- TSH<br>- EPS et EPU") -- "PTHrp ↑<br>phosphate ↓<br>1,25 OH vitD ↓" --&gt; cancer("Hypercalcémie<br>tumorale")
+    hypercalcémie -- "Calcémie ionisée couplée<br>&gt; 1,3" --&gt; ionisée("- Hypercalcémie vraie<br>- Clinique") -- "&gt; 1,5 ou<br>symptomatique" ---&gt; urgences("Urgences voire SAMU<br>sauf ECG et biologie<br>disponibles en urgence")
+      corrigée -- "CaCorr &gt; 3 ou<br>symptomatique" ---&gt; urgences
+    hypercalcémie -- "Sans albumine<br>ou Ca ionisée" ---&gt; urgences
+      ionisée -- "1,3 - 1,5<br> et asymptomatique" --&gt; ambulatoire
+        complémentaire -- "1,25 OH vitD ↑" --&gt; granulome("- Granulomes<br>- Lymphomes")
+        complémentaire -- "25 OH vitD ↑" --&gt; médicament("- Médicaments<br>- Surdosage")
+        complémentaire -- "VitD et PTHrp N" --&gt; myélome("- Myélome<br>- Métastases<br>- Endocrinopathies")
+  style hypercalcémie stroke:#4150f5, stroke-width:1px
+</pre><figcaption><b>Figure.</b> Prise en charge d’une hypercalcémie par le médecin généraliste. Dr JB Fron d’après Collèges.</figcaption></figure>
+</div>
+</section>
+<footer>
+<h2 id="sources">
+  
+  <button type="button" data-toggle="collapse" data-target="#sources-block" aria-expanded="false" aria-controls="sources-block">Sources</button>
+</h2>
+<div class="collapse d-print-block" id="sources-block">
+<ul>
+<li><a href="https://www.resuscitationjournal.com/article/S0300-9572%2825%2900265-5/fulltext" data-ext="1">Lott C, et al. European Resuscitation Council Guidelines 2025 Special Circumstances in Resuscitation. Resuscitation. 2025.</a></li>
+<li><a href="https://manuel.cuen.fr/accueil-chapitres/" data-ext="1">Collège Universitaire des Enseignants de Néphrologie (CUEN). Hypercalcémie - hypocalcémie. Manuel de néphrologie 11ème édition. 2025.</a></li>
+<li><a href="https://academic.oup.com/jcem/advance-article/doi/10.1210/clinem/dgac621/6916871" data-ext="1">Fuleihan G, et al. Treatment of Hypercalcemia of Malignancy in Adults: An Endocrine Society Clinical Practice Guideline. The Journal of Clinical Endocrinology &amp; Metabolism. 2022.</a></li>
+<li><a href="https://asbmr.onlinelibrary.wiley.com/doi/10.1002/jbmr.4677" data-ext="1">Bilezikian JP, et al; International Workshop on Primary Hyperparathyroidism. Evaluation and Management of Primary Hyperparathyroidism: Summary Statement and Guidelines from the Fifth International Workshop. J Bone Miner Res. 2022.</a></li>
+<li>Collège National des Enseignants de Médecine Interne (CEMI). Hypercalcémie. Référentiel Collège de Médecine interne R2C. 2021.</li>
+<li><a href="https://www.bmj.com/content/350/bmj.h2723.long" data-ext="1">Minisola S, et al. Diagnosis and management of hypercalcemia. BMJ. 2015.</a> (payant)</li>
+</ul>
+</div>
+</footer>
+
+                
+              

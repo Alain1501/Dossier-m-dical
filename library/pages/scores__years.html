@@ -1,0 +1,53 @@
+
+                <div class="card border shadow-none p-4"><div class="my-4" id="score-years">
+  <p>
+    L’<strong>algorithme YEARS</strong> (modifié pour la grossesse) est un score de référence,
+    validé pour infirmer une embolie pulmonaire ou décider de la nécessité d’un angioscanner thoracique avec les résultats des d-dimères
+    en cas de suspicion d’embolie pulmonaire chez l’adulte (stable hémodynamiquement).
+  </p>
+  <form id="years-form" class="mt-5">
+    <div class="custom-control custom-checkbox">
+      <input type="checkbox" class="custom-control-input" id="cb-tvp">
+      <label class="custom-control-label" for="cb-tvp">Signes cliniques de TVP</label>
+    </div>
+    <div class="custom-control custom-checkbox">
+      <input type="checkbox" class="custom-control-input" id="cb-hemoptysie">
+      <label class="custom-control-label" for="cb-hemoptysie">Hémoptysie</label>
+    </div>
+    <div class="custom-control custom-checkbox">
+      <input type="checkbox" class="custom-control-input" id="cb-ep">
+      <label class="custom-control-label" for="cb-ep">L’embolie pulmonaire est le diagnostic le plus probable</label>
+    </div>
+    <div class="custom-control custom-checkbox">
+      <input type="checkbox" class="custom-control-input" id="cb-enceinte">
+      <label class="custom-control-label" for="cb-enceinte">Patiente enceinte</label>
+    </div>
+    <div class="form-group floating-label textfield-box form-ripple mt-3">
+      <label for="input-ddimeres">D-dimères (ng/mL FEU)</label>
+      <input class="form-control" id="input-ddimeres" type="number" min="0">
+    </div>
+    <button type="button" class="btn btn-primary btn-lg btn-block mt-4" id="btn-calculer">
+      Calculer le score
+    </button>
+  </form>
+  <div id="result-container" class="mt-4" data-style="display: none"></div>
+</div>
+<blockquote class="mt-4">
+  <p class="small" lang="en">
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28549662/" data-ext="1">
+      van der Hulle T, Cheung WY, Kooij S, et al. Simplified diagnostic
+      management of suspected pulmonary embolism (the YEARS study): a
+      prospective, multicentre, cohort study. Lancet. 2017;390(10091):289-297.
+      doi:10.1016/S0140-6736(17)30885-1
+    </a><br>
+    et
+    <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(17)30885-1/abstract" data-ext="1">
+      van der Pol LM, Tromeur C, Bistervels IM, et al. Pregnancy-Adapted YEARS
+      Algorithm for Diagnosis of Suspected Pulmonary Embolism. N Engl J Med.
+      2019;380(12):1139-1149. doi:10.1056/NEJMoa1813865</a>
+  </p>
+</blockquote>
+
+</div>
+                
+              

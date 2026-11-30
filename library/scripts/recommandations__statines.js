@@ -1,0 +1,292 @@
+(function(){try{
+
+  
+  
+  window.__dmReady( () => {
+    
+    $(function () {
+      const Slider = $("#ageSlider");
+      const Input = $("#age");
+      const min = 40;
+      const max = 89;
+      Slider.ionRangeSlider({
+        skin: "flat",
+        min: min,
+        max: max,
+        postfix: " ans",
+        extra_classes: "flex-fill",
+      });
+      let sliderInstance = Slider.data("ionRangeSlider");
+      Input.on("input", function () {
+        let val = this.value;
+        
+        if (val < min) {
+          val = min;
+        } else if (val > max) {
+          val = max;
+        }
+        sliderInstance.update({ from: val });
+      });
+    });
+    
+    $(function () {
+      const Slider = $("#sbpSlider");
+      const Input = $("#sbp");
+      const min = 100;
+      const max = 200;
+      Slider.ionRangeSlider({
+        skin: "flat",
+        min: min,
+        max: max,
+        postfix: " mmHg",
+        extra_classes: "flex-fill",
+      });
+      let sliderInstance = Slider.data("ionRangeSlider");
+      Input.on("input", function () {
+        let val = this.value;
+        
+        if (val < min) {
+          val = min;
+        } else if (val > max) {
+          val = max;
+        }
+        sliderInstance.update({ from: val });
+      });
+    });
+    
+    $(function () {
+      const Slider = $("#chtSlider");
+      const Input = $("#cht");
+      const min = 3;
+      const max = 9;
+      Slider.ionRangeSlider({
+        skin: "flat",
+        min: min,
+        max: max,
+        step: 0.1,
+        postfix: " mmol/L",
+        extra_classes: "flex-fill",
+      });
+      let sliderInstance = Slider.data("ionRangeSlider");
+      Input.on("input", function () {
+        let val = this.value;
+        
+        if (val < min) {
+          val = min;
+        } else if (val > max) {
+          val = max;
+        }
+        sliderInstance.update({ from: val });
+      });
+    });
+    
+    $(function () {
+      const Slider = $("#hdlSlider");
+      const Input = $("#hdl");
+      const min = 0.7;
+      const max = 2.5;
+      Slider.ionRangeSlider({
+        skin: "flat",
+        min: min,
+        max: max,
+        step: 0.1,
+        postfix: " mmol/L",
+        extra_classes: "flex-fill",
+      });
+      let sliderInstance = Slider.data("ionRangeSlider");
+      Input.on("input", function () {
+        let val = this.value;
+        
+        if (val < min) {
+          val = min;
+        } else if (val > max) {
+          val = max;
+        }
+        sliderInstance.update({ from: val });
+      });
+    });
+  });
+
+}catch(e){console.error("Script de la fiche recommandations/statines",e);}})();
+(function(){try{
+
+  
+  
+  
+  
+
+  window.__dmReady( function () {
+
+  const calculateBtn = document.getElementById("calculate-btn");
+  const form = document.getElementById("score-form");
+  const resultSection = document.getElementById("result-section");
+  const resultDisplay = document.getElementById("result-display");
+  const riskScoreEl = document.getElementById("risk-score");
+  const riskCategoryEl = document.getElementById("risk-category");
+  const riskDescriptionEl = document.getElementById("risk-description");
+  const errorSection = document.getElementById("error-section");
+  const errorMessageEl = document.getElementById("error-message");
+
+  
+  const COEFFS = {
+    under70: {
+      female: { age: 0.4648, smoker: 0.7744, sbp: 0.3131, tchol: 0.1002, thdl: -0.2606, smoker_age: -0.1088, sbp_age: -0.0277, tchol_age: -0.0226, thdl_age: 0.0613, basesurv: 0.9776, scale1: -0.738, scale2: 0.7019 },
+      male: { age: 0.3742, smoker: 0.6012, sbp: 0.2777, tchol: 0.1458, thdl: -0.2698, smoker_age: -0.0755, sbp_age: -0.0255, tchol_age: -0.0281, thdl_age: 0.0426, basesurv: 0.9605, scale1: -0.5699, scale2: 0.7476 }
+    },
+    over70: {
+      female: { age: 0.0789, smoker: 0.4921, sbp: 0.0102, tchol: 0.0605, thdl: -0.304, smoker_age: -0.0255, sbp_age: -0.0004, tchol_age: -0.0009, thdl_age: 0.0154, basesurv: 0.8082, meanLP: 0.229, scale1: -0.516054, scale2: 1.007238 },
+      male: { age: 0.0634, smoker: 0.3524, sbp: 0.0094, tchol: 0.085, thdl: -0.3564, smoker_age: -0.0247, sbp_age: -0.0005, tchol_age: 0.0073, thdl_age: 0.0091, basesurv: 0.7576, meanLP: 0.0929, scale1: -0.343484, scale2: 1.193038 }
+    }
+  };
+
+  
+  calculateBtn.addEventListener("click", handleCalculateClick);
+
+  
+  function handleCalculateClick() {
+    
+    resultSection.classList.add("d-none");
+    errorSection.classList.add("d-none");
+
+    
+    const gender = form.elements["gender"].value;
+    const age = parseFloat(form.elements["age"].value);
+    const isSmoker = parseInt(form.elements["smoker"].value, 10);
+    const sbp = parseInt(form.elements["sbp"].value, 10);
+    const tchol = parseFloat(form.elements["cht"].value);
+    const thdl = parseFloat(form.elements["hdl"].value);
+
+    
+    if (isNaN(age) || isNaN(sbp) || isNaN(tchol) || isNaN(thdl) || !gender) {
+      showError("Veuillez remplir tous les champs avec des valeurs valides.");
+      return;
+    }
+
+    
+    const riskPercent = computeRisk(gender, age, isSmoker, sbp, tchol, thdl);
+
+    
+    displayResult(riskPercent, age, tchol, sbp);
+  }
+
+  
+  function computeRisk(gender, age, isSmoker, sbp, tchol, thdl) {
+    const isOver70 = age >= 70;
+    const c = isOver70 ? COEFFS.over70[gender] : COEFFS.under70[gender];
+
+    
+    const cage = isOver70 ? (age - 73) : ((age - 60) / 5);
+    const csbp = isOver70 ? (sbp - 150) : ((sbp - 120) / 20);
+    const ctchol = tchol - 6;
+    const cthdl = isOver70 ? (thdl - 1.4) : ((thdl - 1.3) / 0.5);
+
+    
+    const csmoker_age = cage * isSmoker;
+    const csbp_age = cage * csbp;
+    const ctchol_age = cage * ctchol;
+    const cthdl_age = cage * cthdl;
+
+    
+    const linearPredictor = (cage * c.age) + (isSmoker * c.smoker) + (csbp * c.sbp) +
+                            (ctchol * c.tchol) + (cthdl * c.thdl) +
+                            (csmoker_age * c.smoker_age) + (csbp_age * c.sbp_age) +
+                            (ctchol_age * c.tchol_age) + (cthdl_age * c.thdl_age);
+
+    
+    const lpAdjusted = isOver70 ? (linearPredictor - c.meanLP) : linearPredictor;
+    const uncalibrated_risk = 1 - Math.pow(c.basesurv, Math.exp(lpAdjusted));
+
+    
+    const calibrated_10y_risk = 1 - Math.exp(-Math.exp(c.scale1 + c.scale2 * Math.log(-Math.log(1 - uncalibrated_risk))));
+
+    return parseFloat((calibrated_10y_risk * 100).toFixed(0));
+  }
+
+  
+  function displayResult(risk, age, tchol, sbp) {
+    let category = "";
+    let alertClass = "";
+    let riskTier = "";
+
+    const thresholds = { low: 2, moderate: 10, high: 20 };
+
+    
+    if (risk < thresholds.low) riskTier = "low";
+    else if (risk < thresholds.moderate) riskTier = "moderate";
+    else if (risk < thresholds.high) riskTier = "high";
+    else riskTier = "very_high";
+
+    
+    const isForcedHighRisk = (tchol > 8 || sbp >= 180) && (riskTier === "low" || riskTier === "moderate");
+    if (isForcedHighRisk) {
+      riskTier = "high";
+    }
+
+    
+    switch(riskTier) {
+      case "low":
+        category = '<span class="font-weight-bold">Risque cardiovasculaire faible</span><br>Mesures d’hygiène universelles';
+        alertClass = "alert-success";
+        if (age < 70) {
+          category += '<br>LDL cible &lt; 1,16 g/L<hr>Mesures hygiéno-diététiques de réduction du LDL en cas de LDL ≥ 1,16 g/L.<br>Considérer une statine en cas de persistance.';
+        }
+        break;
+      case "moderate":
+        category = '<span class="font-weight-bold">Risque cardiovasculaire modéré</span><br>Mesures d’hygiène universelles';
+        alertClass = "alert-warning";
+        if (age < 70) {
+          category += '<br>LDL cible &lt; 1 g/L<hr>Mesures hygiéno-diététiques en cas de LDL ≥ 1 g/L.<br>Considérer une statine en cas de persistance.';
+        }
+        if (tchol > 7) {
+          category += '<hr>NB. Le cholestérol total est élevé. Un LDL &gt; 1,9 g/L détermine d’emblée un risque CV élevé !';
+        }
+        break;
+      case "high":
+        category = '<span class="font-weight-bold">Risque cardiovasculaire élevé</span><br>Mesures d’hygiène universelles';
+        alertClass = "alert-danger";
+        if (age < 70) {
+          category += '<br>LDL cible &lt; 0,7 g/L et réduction ≥ 50 %.<br>Statine d’emblée si LDL ≥ 1 g/L.<hr>Mesures hygiéno-diététiques en cas de LDL de 0,7 à 0,99 g/L, considérer une statine en cas de persistance.';
+        } else {
+          category += '<br>Une statine peut être envisagée chez le sujet en bonne santé.<br>Un objectif &lt; 1 g/L peut sembler raisonnable.';
+        }
+        break;
+      case "very_high":
+        category = '<span class="font-weight-bold">Risque cardiovasculaire très élevé</span><br>Mesures d’hygiène universelles';
+        alertClass = "alert-danger";
+        if (age < 70) {
+          category += '<br>LDL cible &lt; 0,55 g/L et réduction ≥ 50 %.<br>Statine d’emblée si LDL ≥ 0,7 g/L.<br>Mesures hygiéno-diététiques en cas de LDL de 0,55 à 0,69 g/L, considérer une statine en cas de persistance.';
+        } else {
+          category += '<br>Une statine peut être envisagée chez le sujet en bonne santé.<br>Un objectif &lt; 1 g/L peut sembler raisonnable.';
+        }
+        break;
+    }
+
+    
+    riskScoreEl.textContent = isForcedHighRisk ? 'SCORE2 non applicable' : `${Intl.NumberFormat("fr-FR").format(risk)} %`;
+
+    if (isForcedHighRisk) {
+      category += '<br><br><strong>NB.</strong> Le risque est d’emblée Élevé en raison d’un cholestérol total &gt; 8 mmol/L ou d’une tension artérielle ≥ 180 mmHg.';
+    } else {
+      
+      for (const threshold of Object.values(thresholds)) {
+        if (threshold - risk <= 2 && threshold - risk > 0) {
+          category += '<br><strong>NB.</strong> Le SCORE2 est à moins de 2 points du niveau de risque plus élevé !';
+          break; 
+        }
+      }
+    }
+
+    riskCategoryEl.innerHTML = category;
+    riskDescriptionEl.textContent = `Risque de développer une maladie cardiovasculaire fatale ou non fatale dans les 10 prochaines années.`;
+
+    resultDisplay.className = `alert ${alertClass}`;
+    resultSection.classList.remove("d-none");
+  }
+
+  function showError(message) {
+    errorMessageEl.textContent = message;
+    errorSection.classList.remove("d-none");
+  }
+});
+
+}catch(e){console.error("Script de la fiche recommandations/statines",e);}})();

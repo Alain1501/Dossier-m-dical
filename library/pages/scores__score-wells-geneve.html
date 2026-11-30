@@ -1,0 +1,123 @@
+
+                <div class="card border shadow-none p-4"><p>Les scores de <strong>Wells</strong> et de <strong>Genève révisé</strong> sont les scores de référence pour le calcul de la
+  <strong>probabilité clinique d’une embolie pulmonaire</strong> (EP), en l’absence de grossesse ou de post-partum.
+  Ils ont les mêmes performances (<em><a href="https://www.acpjournals.org/doi/10.7326/0003-4819-154-11-201106070-00002" data-ext="1">Douma et al 2011</a></em>).
+</p>
+<div class="card card-tab my-3 my-xl-5 mw-640">
+  <ul class="nav nav-tabs nav-justified" id="justifiedTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button aria-controls="wells-ep-tab" aria-selected="true" class="nav-link active" data-toggle="tab" data-target="#wells-ep-tab" id="wells-ep-nav" type="button" role="tab">Wells</button></li>
+    <li class="nav-item" role="presentation">
+      <button aria-controls="geneve-ep-tab" aria-selected="false" class="nav-link" data-toggle="tab" data-target="#geneve-ep-tab" id="geneve-ep-nav" type="button" role="tab">Genève révisé</button></li>
+  </ul>
+  <div class="card-body tab-content" id="score-clinique-ep">
+    <div aria-labelledby="wells-ep-nav" class="tab-pane fade show active" id="wells-ep-tab" role="tabpanel">
+      <h4 class="card-title">Score de Wells pour l’embolie pulmonaire</h4>
+      <p class="card-subtitle mb-lg-3">Version originale à 3 catégories</p>
+      <fieldset class="form-group">
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="wells-ep-1" class="custom-control-input" value="3">
+          <label class="custom-control-label" for="wells-ep-1">Signes et symptômes de TVP</label>
+          <p class="typography-caption text-black-secondary">Gonflement et douleur</p>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="wells-ep-2" class="custom-control-input" value="3">
+          <label class="custom-control-label" for="wells-ep-2">Diagnostic différentiel moins probable que l’EP</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="wells-ep-3" class="custom-control-input" value="1.5">
+          <label class="custom-control-label" for="wells-ep-3">Fréquence cardiaque &gt; 100/min</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="wells-ep-4" class="custom-control-input" value="1.5">
+          <label class="custom-control-label" for="wells-ep-4">Immobilisation ou chirurgie sous AG &lt; 4 semaines</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="wells-ep-5" class="custom-control-input" value="1.5">
+          <label class="custom-control-label" for="wells-ep-5">Antécédent personnel de TVP ou EP</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="wells-ep-6" class="custom-control-input" value="1">
+          <label class="custom-control-label" for="wells-ep-6">Hémoptysie</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="wells-ep-7" class="custom-control-input" value="1">
+          <label class="custom-control-label" for="wells-ep-7">Cancer en cours</label>
+          <p class="typography-caption text-black-secondary">Traitement en cours, récent &lt; 6 mois ou palliatif</p>
+        </div>
+      </fieldset>
+      <div class="alert bg-light d-flex justify-content-evenly mt-md-4">
+        <div class="d-flex flex-column align-items-center justify-content-evenly">
+          <p class="typography-overline score-output-title">Score de Wells</p>
+          <output class="score-output" id="wellsEpScore">0</output>
+        </div>
+        <div class="d-flex flex-column">
+          <p id="wellsEpText" class="lead m-auto"><strong>Probabilité clinique faible</strong><br>Infirmer avec la règle PERC<br>ou D-dimères aux Urgences</p>
+          <button type="button" id="copyWellsBtn" class="btn btn-outline-primary m-3">
+            Copier le bilan
+          </button>
+        </div>
+      </div>
+    </div>
+    <div aria-labelledby="geneve-ep-nav" class="tab-pane fade" id="geneve-ep-tab" role="tabpanel">
+      <h4 class="card-title">Score révisé de Genève</h4>
+      <h5 class="card-subtitle mb-lg-3">Version originale à 3 catégories</h5>
+      <div class="form-group">
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-1" class="custom-control-input" value="1">
+          <label class="custom-control-label" for="geneve-ep-1">Âge ≥ 65 ans</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-2" class="custom-control-input" value="3">
+          <label class="custom-control-label" for="geneve-ep-2">Antécédent personnel de thrombose veineuse profonde (TVP) ou
+            d’embolie pulmonaire (EP)</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-3" class="custom-control-input" value="2">
+          <label class="custom-control-label" for="geneve-ep-3">Chirurgie sous AG ou fracture dans les 4 semaines</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-4" class="custom-control-input" value="2">
+          <label class="custom-control-label" for="geneve-ep-4">Cancer actif</label>
+          <p class="typography-caption text-black-secondary">Traitement en cours, &lt; 6 mois ou palliatif</p>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-5" class="custom-control-input" value="3">
+          <label class="custom-control-label" for="geneve-ep-5">Douleur de jambe unilatérale</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-6" class="custom-control-input" value="2">
+          <label class="custom-control-label" for="geneve-ep-6">Hémoptysie</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-7" class="custom-control-input" value="3">
+          <label class="custom-control-label" for="geneve-ep-7">Fréquence cardiaque de 75 à 94/min</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-8" class="custom-control-input" value="5">
+          <label class="custom-control-label" for="geneve-ep-8">Fréquence cardiaque ≥ 95/min</label>
+        </div>
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox" id="geneve-ep-9" class="custom-control-input" value="4">
+          <label class="custom-control-label" for="geneve-ep-9">Douleur à la palpation veineuse profonde et œdème unilatéral de jambe</label>
+        </div>
+      </div>
+      <div class="alert bg-light d-flex justify-content-evenly mt-md-4">
+        <div class="d-flex flex-column align-items-center justify-content-evenly">
+          <p class="typography-overline score-output-title">Score de Genève</p>
+          <output class="score-output" id="geneveEpScore">0</output>
+        </div>
+        <div class="d-flex flex-column">
+          <p id="geneveEpText" class="lead m-auto"><strong>Probabilité clinique faible</strong><br>Infirmer avec la règle PERC<br>ou D-dimères aux Urgences</p>
+          <button type="button" id="copyGeneveBtn" class="btn btn-outline-primary m-3">
+          Copier le bilan
+        </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+                
+              

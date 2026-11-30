@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossier Médical</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <div id="root"></div>
+  <datalist id="vaccines"></datalist>
+  <datalist id="screenings"></datalist>
+  <script src="../acces/config.js"></script>
+  <script src="../acces/auth.js"></script>
+  <script src="../acces/gate.js"></script>
+  <script src="../web/web-api.js"></script>
+  <script src="../shared/lib.js"></script>
+  <script src="../shared/schema.js"></script>
+  <script src="../shared/posology.js"></script>
+  <script src="../shared/rules.js"></script>
+  <script src="../shared/bio-dict-ext.js"></script>
+  <script src="../shared/bio-dict.js"></script>
+  <script src="../shared/care.js"></script>
+  <script src="../shared/care-dict.js"></script>
+  <script src="../shared/care-rules.js"></script>
+  <script src="../shared/care-rules2.js"></script>
+  <script src="../shared/care-situations.js"></script>
+  <script src="../shared/care-symptoms.js"></script>
+  <script src="../shared/care-suggest.js"></script>
+  <script src="../shared/lib-titles.js"></script>
+  <script src="../shared/care-fiche.js"></script>
+  <script src="../shared/fiches-endocrino.js"></script>
+  <script src="../shared/fiches-cardio.js"></script>
+  <script src="../shared/fiches-metabo.js"></script>
+  <script src="../shared/fiches-resp.js"></script>
+  <script src="../shared/fiches-psy.js"></script>
+  <script src="../shared/fiches-digestif.js"></script>
+  <script src="../shared/fiches-infectio.js"></script>
+  <script src="../shared/fiches-peau.js"></script>
+  <script src="../shared/fiches-gyneco.js"></script>
+  <script src="../shared/fiches-rhumato.js"></script>
+  <script src="../shared/fiches-derm.js"></script>
+  <script src="../shared/fiches-uro.js"></script>
+  <script src="../shared/fiches-infectio2.js"></script>
+  <script src="../shared/care-bio-diag.js"></script>
+  <script src="../shared/fiches-psy2.js"></script>
+  <script src="../shared/fiches-orl-oeil.js"></script>
+  <script src="../shared/fiches-pediatrie.js"></script>
+  <script src="../shared/care-ald.js"></script>
+  <script src="../shared/fiches-neuro.js"></script>
+  <script src="../shared/fiches-urgences.js"></script>
+  <script src="../shared/fiches-endoc2.js"></script>
+  <script src="../shared/fiches-derm2.js"></script>
+  <script src="../shared/fiches-divers3.js"></script>
+  <script src="../shared/fiches-divers4.js"></script>
+  <script src="../shared/fiches-cancers.js"></script>
+  <script src="../shared/fiches-divers5.js"></script>
+  <script src="../shared/fiches-divers6.js"></script>
+  <script src="../shared/fiches-reste1.js"></script>
+  <script src="../shared/fiches-reste2.js"></script>
+  <script src="../shared/fiches-reste3.js"></script>
+  <script src="../shared/fiches-reste4.js"></script>
+  <script src="../shared/growth.js"></script>
+  <script src="../shared/care-growth.js"></script>
+  <script src="../shared/care-scores.js"></script>
+  <script src="../shared/fiches-hors.js"></script>
+  <script src="../shared/fiches-hors2.js"></script>
+  <script src="../shared/fiches-hors3.js"></script>
+  <script src="../shared/care-colloquial.js"></script>
+  <script src="../shared/care-urgences15.js"></script>
+  <script src="../shared/care-orders1.js"></script>
+  <script src="../shared/care-orders2.js"></script>
+  <script src="../shared/care-orders3.js"></script>
+  <script src="../shared/care-orders4.js"></script>
+  <script src="../shared/care-orders5.js"></script>
+  <script src="../shared/care-orders6.js"></script>
+  <script src="../shared/care-orders7.js"></script>
+  <script src="../shared/care-orders8.js"></script>
+  <script src="../shared/care-orders9.js"></script>
+  <script src="../shared/care-orders10.js"></script>
+  <script src="../shared/care-orders11.js"></script>
+  <script src="../shared/care-orders12.js"></script>
+  <script src="../shared/care-orders13.js"></script>
+  <script src="../shared/care-orders14.js"></script>
+  <script src="../shared/care-orders15.js"></script>
+  <script src="../shared/care-orders16.js"></script>
+  <script src="../shared/care-orders17.js"></script>
+  <script src="../shared/care-orders18.js"></script>
+  <script src="../shared/care-orders19.js"></script>
+  <script src="../shared/care-orders20.js"></script>
+  <script src="../shared/care-orders21.js"></script>
+  <script src="../shared/care-orders22.js"></script>
+  <script src="../shared/care-orders23.js"></script>
+  <script src="../shared/care-poso.js"></script>
+  <script src="../shared/care-review.js"></script>
+  <script src="../shared/rx-cost.js"></script>
+  <script src="../shared/care-bio-diag2.js"></script>
+  <script src="../shared/care-vaccins.js"></script>
+  <script src="../shared/care-prevention.js"></script>
+  <script src="../shared/care-deprescription.js"></script>
+  <script src="../shared/care-scoredefs.js"></script>
+  <script src="../shared/care-docs.js"></script>
+  <script src="../shared/care-libfallback.js"></script>
+  <script src="../shared/antibio-renal.js"></script>
+  <script src="../shared/care-antibio-renal.js"></script>
+  <script src="../shared/arret-travail.js"></script>
+  <script src="../shared/care-droits.js"></script>
+  <script src="../shared/rx-guard.js"></script>
+  <script src="app.js"></script>
+  <script src="../shared/orders.js"></script>
+  <script src="ai.js"></script>
+  <script src="prescribe.js"></script>
+  <script src="orders.js"></script>
+  <script src="biology.js"></script>
+  <script src="care.js"></script>
+  <script src="certif.js"></script>
+  <script src="closing.js"></script>
+  <script src="visits.js"></script>
+  <script src="docread.js"></script>
+  <script src="followup.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

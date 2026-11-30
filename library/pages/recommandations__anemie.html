@@ -1,0 +1,156 @@
+
+                
+                <section class="alert alert-secondary alert-summary">
+  <h2 class="typography-overline">Résumé des recommandations pour le généraliste</h2>
+<p>Page en construction, publiée pour disposer de l’arbre de décision devant une anémie</p>
+<p>Chapitre lié: <a href="#" data-lib="recommandations/anemie-ferriprive">anémie ferriprive</a></p>
+</section>
+<section>
+<h2 id="définition">
+  
+  <button type="button" data-toggle="collapse" data-target="#définition-b" aria-expanded="false" aria-controls="définition-b">Définition</button>
+</h2>
+<div class="collapse multi-collapse d-print-block " id="définition-b">
+<div class="data-table my-3" role="region" aria-labelledby="table-anemie-def" tabindex="0">
+  <table class="table table-sm table-wrap" itemscope="" itemtype="https://schema.org/Table">
+  <caption id="table-anemie-def" itemprop="about"><span class="font-weight-bold">Tableau.</span> Seuil du diagnostic de l’anémie au niveau de la mer. Dr JB Fron d’après OMS 2024.</caption>
+  <thead>
+    <tr>
+      <th scope="col" class="text-right">Population (années)</th>
+      <th scope="col" class="text-right">Seuil (g/dL)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">6-23 mois</th>
+      <td class="text-right">10,5</td>
+    </tr>
+    <tr>
+      <th scope="row">24-59 mois</th>
+      <td class="text-right">11&nbsp;</td>
+    </tr>
+    <tr>
+      <th scope="row">5-11</th>
+      <td class="text-right">11,5</td>
+    </tr>
+    <tr>
+      <th scope="row">12-14</th>
+      <td class="text-right">12&nbsp;</td>
+    </tr>
+    <tr>
+      <th scope="row">Homme ≥ 15</th>
+      <td class="text-right">13&nbsp;</td>
+    </tr>
+    <tr>
+      <th scope="row">Femme ≥ 15</th>
+      <td class="text-right">12&nbsp;</td>
+    </tr>
+    <tr>
+      <th scope="row">Grossesse 1 et 3T</th>
+      <td class="text-right">11&nbsp;</td>
+    </tr>
+    <tr>
+      <th scope="row">Grossesse 2T</th>
+      <td class="text-right">10,5</td>
+    </tr>
+  </tbody>
+  </table>
+</div>
+<blockquote>
+  <p>T = trimestre. Correction de -0,2 g/dL à 1000 mètres et -0,5 à 1500 mètres au dessus du niveau de la mer</p>
+</blockquote>
+<blockquote>
+  <p>
+    <a lang="en" href="https://iris.who.int/bitstream/handle/10665/376196/9789240088542-eng.pdf?sequence=1" data-ext="1">Guideline on haemoglobin cutoffs to define anaemia in individuals and populations.
+      Geneva: World Health Organization; 2024. (PDF)</a>
+  </p>
+</blockquote>
+
+
+<div class="data-table" tabindex="0" role="region" aria-labelledby="caption-1">
+<table class="table  table-sm">
+  <caption id="caption-1">
+    <strong>Tableau 1.</strong> Ajustement du taux d’hémoglobine pour les fumeurs. Dr JB Fron d’après <em>OMS 2024</em>.
+  </caption>
+  <thead>
+      <tr>
+          <th scope="col" data-style="text-align: center">Tabagisme (cig/j)</th>
+          <th scope="col" data-style="text-align: right">Ajustement du taux d’Hb (g/dL)</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <th scope="row" data-style="text-align: center">Non</th>
+          <td data-style="text-align: right">0&nbsp;&nbsp;</td>
+      </tr>
+      <tr>
+          <th scope="row" data-style="text-align: center">Fumeur</th>
+          <td data-style="text-align: right">-0,3</td>
+      </tr>
+      <tr>
+          <th scope="row" data-style="text-align: center">&lt; 10</th>
+          <td data-style="text-align: right">-0,3</td>
+      </tr>
+      <tr>
+          <th scope="row" data-style="text-align: center">10-19</th>
+          <td data-style="text-align: right">-0,5</td>
+      </tr>
+      <tr>
+          <th scope="row" data-style="text-align: center">≥ 20</th>
+          <td data-style="text-align: right">-0,6</td>
+      </tr>
+  </tbody>
+</table>
+</div><h3 id="abréviations">Abréviations</h3>
+<dl class="dl-inline">
+<dt>Hb</dt>
+<dd>hémoglobine</dd>
+<dt>MaRIH</dt>
+<dd>filière des maladies rares immuno-hématologiques</dd>
+<dt>VGM</dt>
+<dd>volume globulaire moyen</dd>
+</dl>
+</div>
+</section>
+<section>
+<h2 id="prise-en-charge-de-lanémie">
+  
+  <button type="button" data-toggle="collapse" data-target="#prise-en-charge-de-lanémie-b" aria-expanded="true" aria-controls="prise-en-charge-de-lanémie-b">Prise en charge de l’anémie</button>
+</h2>
+<div class="collapse multi-collapse d-print-block show" id="prise-en-charge-de-lanémie-b">
+<figure data-style="text-align: center">
+  <pre class="mermaid">graph TB
+  anémie["<b>Anémie</b><br>—<br>- Femme: Hb &lt; 12 g/dL <br>- Homme: Hb &lt; 13 g/dL"] --&gt; VGM(VGM ?) -- "&lt; 80 fl" --&gt; microcytaire("Anémie microcytaire<br>± hypochrome<br>(CCMH &lt; 32)") --&gt; ferritine("Ferritinémie<br>± CRP") --&gt; ferriprive("Voir anémie<br>ferriprive")
+    VGM -- "Normal<br>80-98 fl" --&gt; normocytaire(Anémie<br>normocytaire) --&gt; réticulocytes(Réticulocytes)
+      réticulocytes --"≥ 120 G/L:<br>Anémie<br>régénérative"--&gt; hémolytique("- Régénération<br>post hémorragique<br>- ou mécanisme hémolytique:<br>Bilirubine libre,<br>LDH, haptoglobine") --&gt; frottis("Frottis sanguin<br>Schizocytes ?") --&gt; oui(Oui) -- "Thrombopénie<br>&lt; 100 G/L" --&gt; thrombopénie("Sd de microangiopathie<br>thrombotique:<br>Avis spécialisé en urgence<br>(CNR MAT)")
+        oui --&gt; valve("Anémie hémolytique<br>isolée avec<br>valve cardiaque") --&gt; cardiologue(Avis cardiologique)
+        frottis --&gt; non(Non) --&gt; normal("- Frottis normal<br>- ou sphérocytes<br>- ou agglutinats<br>d'hématies") --&gt; EDA("Examen direct<br>à l'antiglobuline<br>(EDA)")
+          EDA -- "EDA +" --&gt; AHAI("AHAI très probable:<br>Centre CeReCAI")
+          EDA -- "EDA -" --&gt; ceramic("AHAI peu probable:<br>Centre CeRAMIC")
+      réticulocytes -- "&lt; 120 G/L:<br>Anémie<br>arégénérative" --&gt; carence("- Vitamines B9, B12<br>- TSH<br>- Créatinine<br>- CRP<br>- Fausse anémie:<br>EPS, splénomégalie") -- "Normales<br>et macrocytaire" --&gt; hématologue("Hématologue<br>pour myélogramme")
+        carence -- "Anomalie" --&gt; correction(Correction)
+    VGM -- "&gt; 98 fl" --&gt; macrocytaire(Anémie<br>macrocytaire) --&gt; réticulocytes
+  style anémie stroke:#4150f5, stroke-width:1px
+</pre><figcaption><b>Figure.</b> Prise en charge d’une anémie. Dr JB Fron d’après Les Clés du Diagnostic et sfh.</figcaption></figure>
+</div>
+</section>
+<footer>
+<h2 id="sources">
+  
+  <button type="button" data-toggle="collapse" data-target="#sources-block" aria-expanded="false" aria-controls="sources-block">Sources</button>
+</h2>
+<div class="collapse d-print-block" id="sources-block">
+<ul>
+<li><a href="https://clesdudiagnostic.fr/cles-du-diagnostic/anemie-normo-ou-macrocytaire-vgm-98-fl/" data-ext="1">Michel M, et al; Filière de santé Maladies Rares Immuno-hématologiques. Anémie normo ou macrocytaire. Les Clés du Diagnostic. 2025.</a></li>
+<li><a href="https://iris.who.int/bitstream/handle/10665/376196/9789240088542-eng.pdf?sequence=1" data-ext="1">Guideline on haemoglobin cutoffs to define anaemia in individuals and populations. Geneva: World Health Organization; 2024. (PDF)</a></li>
+<li><a href="https://www.who.int/fr/publications-detail/WHO-NMH-NHD-MNM-11.1" data-ext="1">OMS. Concentrations en hémoglobine permettant de diagnostiquer l’anémie et d’en évaluer la sévérité. Système d’informations nutritionnelles sur les vitamines et les minéraux. 2011.</a></li>
+</ul>
+<h3 id="bibliographie-en-attente">Bibliographie en attente</h3>
+<ul>
+<li>Société française d’hématologie (sfh). Anémie chez l’adulte et l’enfant. Hématologie Réussir son DFASM. 2021.</li>
+</ul>
+</div>
+</footer>
+
+                
+              

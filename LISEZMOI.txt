@@ -1,0 +1,15 @@
+DOSSIER MEDICAL EN LIGNE, AVEC COMPTES
+Les dossiers de patients restent uniquement sur l'ordinateur de chaque utilisateur.
+
+Deja fait : base des comptes (Supabase), administrateur dr.ali.alkhafagi@gmail.com, cle publique renseignee dans acces/config.js.
+
+PUBLIER (Cloudflare Pages, sans GitHub)
+1. Creer un compte gratuit sur cloudflare.com
+2. Workers et Pages > Creer > Pages > "Charger vos fichiers" (Upload assets)
+3. Nom du projet, puis glisser le DOSSIER "site" decompresse. Valider.
+4. Noter l'adresse obtenue (nom.pages.dev). La renseigner dans Supabase : Authentication > URL Configuration > Site URL.
+
+ENSUITE
+- Ouvrir l'adresse, "Creer un compte" avec dr.ali.alkhafagi@gmail.com (profil Medecin), confirmer l'e-mail recu, se connecter.
+- Votre page d'administration : adresse/acces/admin.html
+- Annuaire RPPS : a charger dans la table rpps_annuaire pour que la verification fonctionne.

@@ -1,0 +1,71 @@
+(function(){try{
+
+  // Paracetamol calculator by djibe
+  window.__dmReady( () => {
+  $(function () {
+    const Slider = $('#weight');
+    const Input = $('#weightInput');
+    const min = 3;
+    const max = 50;
+    const Paracetamol = $('#text-paracetamol');
+    const Ibuprofene = $('#text-ibuprofene');
+    Slider.ionRangeSlider({
+      skin: "flat",
+      min: min,
+      max: max,
+      postfix: ' kg',
+      max_postfix: '+',
+      extra_classes: 'flex-fill'
+    });
+    let sliderInstance = Slider.data('ionRangeSlider');
+    Input.on('input', function() {
+        let val = this.value;
+        // Validate Slider
+        if (val < min) { val = min }
+        else if (val > max) { val = max }
+        sliderInstance.update({ from: val });
+    });
+    Slider.on('change', function() {
+      let weight = Slider.val();
+      // Paracetamol
+      if ( weight >= 3 && weight <= 4 ) {
+        str = '1 dose-kg ou <b>1/2 suppo de 100 mg</b> toutes les 6 heures';
+      } else if ( weight >= 5 && weight <= 6 ) {
+        str = '1 dose-kg ou <b>80 mg</b> toutes les 6 heures';
+      } else if ( weight >= 7 && weight <= 8 ) {
+        str = '1 dose-kg ou <b>100 mg</b> toutes les 6 heures';
+      } else if ( weight >= 9 && weight <= 12 ) {
+        str = '1 dose-kg ou <b>150 mg</b> toutes les 6 heures';
+      } else if ( weight >= 13 && weight <= 16 ) {
+        str = '1 dose-kg ou <b>200 mg</b> toutes les 6 heures';
+      } else if ( weight >= 17 && weight <= 19 ) {
+        str = '1 dose-kg ou <b>250 mg</b> toutes les 6 heures';
+      } else if ( weight >= 20 && weight <= 24 ) {
+        str = '1 dose-kg ou <b>300 mg</b> toutes les 6 heures';
+      } else if ( weight >= 25 && weight <= 28 ) {
+        str = '1 dose-kg ou <b>2 x 200 mg</b> toutes les 6 heures';
+      } else if ( weight >= 29 && weight <= 31 ) { // ok
+        str = '300 mg toutes les 4 heures';
+      } else if ( weight >= 32 && weight <= 40 ) {
+        str = '500 mg toutes les 6 heures';
+      } else if ( weight >= 41 && weight < 50 ) {
+        str = '500 mg toutes les 4 heures';
+      } else if ( weight >= 50 ) {
+        str = '1 g toutes les 6 heures';
+      }
+      Paracetamol.html(str);
+      // Ibuprofen
+      if ( weight < 8) {
+        str2 = 'Uniquement si +3 mois:<br> 1 dose-kg toutes les 8 heures<br><br><span class="text-black-secondary text-small">graduation 1 kg = 0,5 mL</span>';
+      } else if ( weight >= 8 && weight < 20) {
+        str2 = '1 dose-kg toutes les 8 heures<br><br><span class="text-black-secondary text-small">graduation 1 kg = 0,5 mL</span>';
+      } else if ( weight >= 20 && weight < 40 ) {
+        str2 = '200 mg toutes les 8 heures';
+      } else if ( weight >= 40 ) {
+        str2 = '400 mg toutes les 8 heures';
+      }
+      return Ibuprofene.html(str2);
+    })
+  })
+  })
+}catch(e){console.error("Script de la fiche recommandations/antalgie-enfant",e);}})();

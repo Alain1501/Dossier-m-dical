@@ -1,0 +1,43 @@
+
+                <div class="card border shadow-none p-4"><p>La formule <dfn><abbr title="Chronic Kidney Disease Epidemiology Collaboration">CKD-EPI</abbr></dfn> 2009 est la formule <strong>de référence</strong> pour l’<strong>estimation du débit de filtration glomérulaire</strong> (DFGe)
+  chez l’adulte (à partir de 18 ans, en état stable) en Europe, recommandée par la <dfn><abbr title="Haute Autorité de Santé">HAS</abbr></dfn> et l’<dfn><abbr title="European Society of Cardiology" lang="en">ESC</abbr></dfn>.
+</p>
+<p>Cette version originale estime mieux le DFG dans les populations européennes (la variable de race n’est pas recommandée).
+  Avant 18 ans, utiliser les formules: <strong>CKiD U25 2021</strong>, EKFC 2021 ou CKD-EPI40.</p>
+<div class="card-body card-util rounded-lg border my-5" id="form-gfr">
+  <div class="d-block d-lg-flex form-gfr">
+    <div class="form-group floating-label textfield-box form-ripple flex-grow-1 mr-3">
+      <label for="gfr-age">Âge</label>
+      <input class="form-control" id="gfr-age" type="number" min="20" max="122">
+    </div>
+    <div class="d-flex flex-grow-1 align-items-center">
+      <div class="form-group floating-label textfield-box form-ripple flex-grow-1">
+        <label for="gfr-creatinine">Créatininémie</label>
+        <input class="form-control" id="gfr-creatinine" type="number" min="0" step="0.1">
+      </div>
+      <input type="radio" name="gfr-unit" id="gfr-unit-mg" value="mg" class="d-input-none" checked="" required="">
+      <label for="gfr-unit-mg" class="chip chip-action chip-choice">mg/L</label>
+      <input type="radio" name="gfr-unit" id="gfr-unit-mol" value="mol" class="d-input-none">
+      <label for="gfr-unit-mol" class="chip chip-action chip-choice">µmol/L</label>
+    </div>
+  </div>
+  <p class="typography-overline mb-0">Sexe</p>
+  <input type="radio" name="gfr-sex" id="gfr-sex-m" value="man" class="d-input-none" checked="" required="">
+  <label for="gfr-sex-m" class="chip chip-action chip-choice">Homme</label>
+  <input type="radio" name="gfr-sex" id="gfr-sex-f" value="woman" class="d-input-none">
+  <label for="gfr-sex-f" class="chip chip-action chip-choice">Femme</label>
+  <div class="mt-4">
+    <label for="input-gfr">DFGe CKD-EPI 2009</label>
+    <input class="form-control" id="input-gfr" type="text" placeholder="Préciser les valeurs" readonly="">
+    <small class="form-text">mL/min/1,73 m²</small>
+  </div>
+</div>
+<blockquote>
+  <p lang="en"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2763564/" data-ext="1">
+    Levey AS, Stevens LA, Schmid CH, Zhang YL, Castro AF 3rd, Feldman HI, Kusek JW, Eggers P, Van Lente F, Greene T, Coresh J; CKD-EPI (Chronic Kidney Disease Epidemiology Collaboration). A new equation to estimate glomerular filtration rate. Ann Intern Med. 2009 May 5;150(9):604-12. doi: 10.7326/0003-4819-150-9-200905050-00006. Erratum in: Ann Intern Med. 2011 Sep 20;155(6):408. PMID: 19414839; PMCID: PMC2763564.
+    </a></p>
+</blockquote>
+
+</div>
+                
+              

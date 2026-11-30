@@ -1,0 +1,114 @@
+/* Reconnaissance des antécédents, des antécédents familiaux et des classes de médicaments à partir du texte saisi dans le dossier. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./care'));
+  else factory(root.DMCare);
+})(typeof self !== 'undefined' ? self : this, function (C) {
+  'use strict';
+  if (!C) return null;
+
+  /* ---------- Antécédents (le texte est mis en minuscules sans accents) ---------- */
+  const c = C.defineCondition;
+  c('dt1', 'diabète de type 1', /diabete (de )?(type )?(1|i)\b|\bdt1\b|diabete insulino/);
+  c('dt2', 'diabète de type 2', /diabete (de )?(type )?(2|ii)\b|\bdt2\b|diabete non insulino|diabete sucre|\bdiabete\b|diabetique/, { not: /diabete (de )?(type )?(1|i)\b|\bdt1\b|gestationnel|insipide|\bfamilial|pre.?diabete/ });
+  c('prediabete', 'prédiabète', /pre.?diabete|hyperglycemie modere/);
+  c('dg', 'diabète gestationnel', /diabete gestationnel/);
+  c('hta', 'hypertension artérielle', /\bhta\b|hypertension arterielle|hypertendu|hypertension\b/, { not: /pulmonaire|htap|intracranienne|oculaire|portale|gravidique|pre.?eclampsie/ });
+  c('dyslipidemie', 'dyslipidémie', /dyslipid|hypercholesterol|hypertriglycerid|cholesterol eleve/);
+  c('coronaropathie', 'maladie coronaire', /infarctus|\bidm\b|angor|coronar|\bstent\b|angioplastie|pontage|\bsca\b|\bscc\b/);
+  c('avc', 'AVC ou AIT', /\bavc\b|accident vasculaire cerebral|\bait\b|ischemie cerebrale|infarctus cerebral/);
+  c('aomi', 'artériopathie des membres inférieurs', /\baomi\b|arteriopathie|claudication/);
+  c('fa', 'fibrillation atriale', /fibrillation (atriale|auriculaire)|\bacfa\b|\bfa\b/);
+  c('ic', 'insuffisance cardiaque', /insuffisance cardiaque|cardiomyopathie|\bfevg\b|\bic chronique\b/);
+  c('irc', 'maladie rénale chronique', /insuffisance renale chronique|\birc\b|maladie renale chronique|\bmrc\b|nephropathie|dialyse|greffe renale/);
+  c('bpco', 'BPCO', /\bbpco\b|bronchopneumopathie chronique|emphyseme|bronchite chronique/);
+  c('asthme', 'asthme', /asthme/);
+  c('saos', 'apnées du sommeil', /apnee|\bsaos\b|\bsahos\b/);
+  c('thrombose', 'maladie thromboembolique', /\btvp\b|phlebite|embolie pulmonaire|\bep\b|thrombose veineuse|thromboembolique/);
+  c('cancer', 'cancer', /cancer|carcinome|adenocarcinome|lymphome|leucemie|melanome|sarcome|tumeur maligne|myelome|chimiotherapie/);
+  c('cancer-sein', 'cancer du sein', /cancer (du )?sein|carcinome mammaire|cancer mammaire/);
+  c('hypothyroidie', 'hypothyroïdie', /hypothyroid|thyroidite|thyroidectomie|levothyrox/);
+  c('hyperthyroidie', 'hyperthyroïdie', /hyperthyroid|basedow/);
+  c('goutte', 'goutte', /goutte|hyperuricemie/);
+  c('osteoporose', 'ostéoporose', /osteopor|fracture (du col|vertebrale|osteoporotique)|\bfesf\b/);
+  c('depression', 'dépression', /depress|burn.?out|episode depressif/);
+  c('anxiete', 'trouble anxieux', /anxie|anxieux|panique|\btag\b/);
+  c('epilepsie', 'épilepsie', /epilepsie|comitial/);
+  c('vih', 'infection VIH', /\bvih\b|\bsida\b/);
+  c('cirrhose', 'cirrhose ou hépatopathie', /cirrhose|hepatite (b|c|chronique)|hepatopathie|steato.?hepat|\bnash\b|\bmasld\b/);
+  c('ulcere', "ulcère ou hémorragie digestive", /ulcere (gastr|duoden)|hemorragie digestive|gastrite hemorragique|\bhdh\b/);
+  c('rgo', 'reflux gastro-œsophagien', /\brgo\b|reflux gastro|oesophagite/);
+  c('obesite', 'obésité', /obesite|obese/);
+  c('immunodepression', 'immunodépression', /immunodeprim|greffe|transplant|corticotherapie au long|biotherapie|methotrexate|chimiotherapie|asplenie|splenectomie|\bvih\b/);
+  c('asplenie', 'asplénie', /asplenie|splenectomie|drepanocytose/);
+  c('glaucome', 'glaucome', /glaucome/);
+  c('demence', 'trouble neurocognitif', /alzheimer|demence|troubles? cognitif/);
+  c('chutes', 'chutes', /\bchutes?\b|fracture du col/);
+  c('ethylisme', 'mésusage de l’alcool', /alcoolisme|alcoolo.?depend|mesusage.*alcool|cirrhose alcoolique|sevrage alcool/);
+  c('migraine', 'migraine', /migraine/);
+  c('psoriasis', 'psoriasis ou rhumatisme inflammatoire', /psoriasis|polyarthrite|spondylarthrite/);
+  c('endometriose', 'endométriose', /endometriose/);
+  c('cardiopathie-valv', 'valvulopathie', /valvulopathie|prothese valvulaire|valve mecanique|retrecissement aortique|insuffisance mitrale|endocardite/);
+  c('allergie-atopie', 'terrain atopique', /atopi|eczema|rhinite allergique/);
+
+  /* ---------- Antécédents familiaux ---------- */
+  const f = C.defineFamily;
+  f('ccr', 'cancer colorectal', /colorectal|colon|rectum|\bccr\b|polypose|lynch/);
+  f('sein', 'cancer du sein ou de l’ovaire', /sein|ovaire|brca/);
+  f('prostate', 'cancer de la prostate', /prostate/);
+  f('diabete', 'diabète', /diabete/);
+  f('coronaropathie-precoce', 'maladie cardiovasculaire précoce', /infarctus|coronar|avc|mort subite|cardiovasculaire/);
+  f('aaa', 'anévrysme de l’aorte', /anevrysme.*aort|\baaa\b|aorte/);
+  f('hypercholesterolemie', 'hypercholestérolémie familiale', /hypercholesterol|dyslipid/);
+  f('thrombose', 'thrombose veineuse', /\btvp\b|phlebite|embolie|thrombo|facteur v|leiden/);
+
+  /* ---------- Classes de médicaments (nom ou substance active, sans accent) ---------- */
+  const d = C.defineDrug;
+  d('metformine', 'metformine', /metformin|glucophage|stagid/);
+  d('sulfamide', 'sulfamide hypoglycémiant', /glimepirid|gliclazid|glibenclamid|glipizid|diamicron|amarel|daonil|hemidaonil/);
+  d('glinide', 'glinide', /repaglinid|nateglinid|novonorm/);
+  d('isglt2', 'inhibiteur du SGLT2', /gliflozin|jardiance|forxiga|invokana|steglatro/);
+  d('glp1', 'agoniste du GLP-1', /semaglutid|liraglutid|dulaglutid|tirzepatid|exenatid|ozempic|victoza|trulicity|mounjaro|wegovy|saxenda/);
+  d('idpp4', 'inhibiteur de la DPP-4', /gliptin|januvia|galvus|onglyza|trajenta|xelevia|jalra/);
+  d('insuline', 'insuline', /insulin|lantus|levemir|toujeo|tresiba|novorapid|humalog|apidra|humulin|insuman|abasaglar|fiasp|lyumjev/);
+  d('iec', 'IEC', /pril\b|prilat|renitec|coversyl|triatec|zestril|lisinopril|ramipril|perindopril|enalapril|captopril|quinapril|fosinopril|trandolapril|benazepril|moexipril/);
+  d('ara2', 'sartan', /sartan\b|cozaar|aprovel|atacand|micardis|tareg|olmetec|kenzen|lorzaar|diovan|teveten/);
+  d('arni', 'sacubitril-valsartan', /sacubitril|entresto/);
+  d('thiazidique', 'diurétique thiazidique', /hydrochlorothiazid|indapamid|chlortalidon|fludex|esidrex|lasilix retard|bendrofluazid/);
+  d('diuretique-anse', "diurétique de l'anse", /furosemid|lasilix|bumetanid|burinex|torasemid|torem\b/);
+  d('antialdo', 'antialdostérone', /spironolacton|eplerenon|aldactone|inspra|finerenon|kerendia/);
+  d('bbloquant', 'bêtabloquant', /olol\b|bisoprolol|metoprolol|atenolol|nebivolol|propranolol|carvedilol|sotalol|labetalol|celiprolol|detensiel|temerit|lopressor|seloken|tenormine|bedranol|kredex|nebilox/);
+  d('icalcique', 'inhibiteur calcique', /amlodipin|nifedipin|felodipin|lercanidipin|lacidipin|nicardipin|verapamil|diltiazem|amlor|adalate|zanidip|tildiem|isoptine|loxen/);
+  d('statine', 'statine', /statin\b|statine|tahor|crestor|zocor|elisor|vasten|lipanthyl.*statin|inegy|rosuvastatin|atorvastatin|simvastatin|pravastatin|fluvastatin|pitavastatin/);
+  d('ezetimibe', 'ézétimibe', /ezetimib|ezetrol/);
+  d('fibrate', 'fibrate', /fenofibr|gemfibrozil|bezafibr|lipanthyl|ciprofibrate|lipur/);
+  d('avk', 'antivitamine K', /warfarin|fluindion|acenocoumarol|previscan|coumadine|sintrom|minisintrom/);
+  d('aod', 'anticoagulant oral direct', /apixaban|rivaroxaban|dabigatran|edoxaban|eliquis|xarelto|pradaxa|lixiana/);
+  d('antiagregant', 'antiagrégant plaquettaire', /aspirine|acide acetylsalicylique|kardegic|aspegic|clopidogrel|plavix|ticagrelor|brilique|prasugrel|efient|aspirine protect/);
+  d('ains', 'anti-inflammatoire non stéroïdien', /ibuprofen|ketoprofen|diclofenac|naproxen|celecoxib|etoricoxib|nimesulid|piroxicam|meloxicam|acide mefenamique|flurbiprofen|nurofen|advil|voltarene|profenid|bi.?profenid|apranax|celebrex|ibuprofene|indometacin|tiaprofen|alminoprofen|arcoxia|mobic|surgam|cebutid|antadys|nurofenflash|spedifen/);
+  d('corticoide', 'corticoïde par voie générale', /prednison|prednisolon|methylprednisolon|dexamethason|betamethason|hydrocortison|cortancyl|solupred|medrol|celestene|cortisone/);
+  d('levothyroxine', 'lévothyroxine', /levothyroxin|levothyrox|euthyrox|l.?thyroxin|thyrofix|tcaps/);
+  d('antithyroidien', 'antithyroïdien de synthèse', /thiamazol|carbimazol|benzylthiouracil|propylthiouracil|neomercazol|basdene|thyrozol|proracyl/);
+  d('ipp', 'inhibiteur de la pompe à protons', /prazol\b|omeprazol|esomeprazol|pantoprazol|lansoprazol|rabeprazol|inexium|mopral|eupantol|pariet|ogast/);
+  d('benzodiazepine', 'benzodiazépine ou apparentée', /zepam|zolam|clonazepam|bromazepam|alprazolam|lorazepam|oxazepam|tetrazepam|clobazam|zolpidem|zopiclone|stilnox|imovane|xanax|lexomil|temesta|seresta|valium|tranxene|clorazepate|loprazolam|lormetazepam|nitrazepam|prazepam|rivotril|havlane|noctamide|mepronizine/);
+  d('isrs', 'antidépresseur sérotoninergique', /citalopram|escitalopram|sertralin|paroxetin|fluoxetin|fluvoxamin|venlafaxin|duloxetin|seropram|deroxat|zoloft|prozac|effexor|cymbalta|floxyfral|milnacipran|vortioxetin/);
+  d('antidepresseur-autre', 'antidépresseur', /amitriptylin|clomipramin|mirtazapin|trazodon|bupropion|agomelatin|miansérine|mianserine|laroxyl|anafranil|norset|valdoxan/);
+  d('opioide', 'opioïde', /tramadol|codeine|morphin|oxycodon|fentanyl|tapentadol|buprenorphin|methadon|dihydrocodein|zamudol|contramal|topalgic|ixprim|skenan|oxycontin|actiskenan|lamaline|dafalgan codeine|efferalgan codeine|klipal|izalgi|opium/);
+  d('lithium', 'lithium', /lithium|teralithe|neurolithium/);
+  d('digoxine', 'digoxine', /digoxin|hemigoxine/);
+  d('allopurinol', 'hypo-uricémiant', /allopurinol|febuxostat|zyloric|adenuric|colchicin|colchimax|benzbromaron/);
+  d('methotrexate', 'méthotrexate', /methotrexat|novatrex|imeth|metoject/);
+  d('bisphosphonate', 'bisphosphonate', /dronate|alendron|risedron|zoledron|fosamax|actonel|bonviva|ibandron/);
+  d('contraceptif', 'contraceptif hormonal', /ethinylestradiol|levonorgestrel|desogestrel|drospirenon|etonogestrel|norgestimat|dienogest|nomegestrol|cerazette|optilova|leeloo|minidril|trinordiol|belara|jasmine|qlaira|zoely|implanon|nexplanon|mirena|jaydess|kyleena|cerelle|desogestrel/);
+  d('thm', 'traitement hormonal de la ménopause', /estradiol|estrogen|oestradiol|oestrogene|duphaston|progesteron|utrogestan|colprone|climara|oestrodose|estreva|thaiss|divina|activelle|femoston|lenzetto/);
+  d('tamoxifene', 'hormonothérapie anticancéreuse', /tamoxifen|letrozol|anastrozol|exemestan|femara|arimidex|aromasine|nolvadex/);
+  d('antibiotique', 'antibiotique', /amoxicill|clavulan|augmentin|cefpodoxim|cefuroxim|ceftriaxon|cefixim|azithromycin|clarithromycin|erythromycin|ciprofloxacin|ofloxacin|levofloxacin|norfloxacin|doxycyclin|nitrofurantoin|fosfomycin|cotrimoxazol|trimethoprim|sulfamethoxazol|bactrim|pristinamycin|clindamycin|metronidazol|penicillin/);
+  d('paracetamol', 'paracétamol', /paracetamol|doliprane|dafalgan|efferalgan|dolipranetabs|ixprim/);
+  d('antiepileptique', 'antiépileptique', /valproat|depakine|carbamazepin|tegretol|lamotrigin|lamictal|levetiracetam|keppra|phenytoin|topiramat|oxcarbazepin|gabapentin|pregabalin|lyrica|neurontin/);
+  d('antipsychotique', 'antipsychotique', /risperidon|olanzapin|aripiprazol|quetiapin|haloperidol|clozapin|amisulprid|cyamemazin|loxapin|zyprexa|risperdal|abilify|xeplion|solian|tercian|haldol/);
+  d('anticholinergique', 'anticholinergique', /oxybutynin|solifenacin|tolterodin|trospium|hydroxyzin|atarax|ditropan|vesicare|detrusitol|alimemazin|theralene|diphenhydramin|doxylamin|donormyl|biperid|akineton/);
+  d('alphabloquant', 'alpha-bloquant', /tamsulosin|alfuzosin|silodosin|doxazosin|urapidil|josir|omix|xatral|mixtral|eupressyl|zoxan/);
+  d('ipde5', 'inhibiteur de la PDE5', /sildenafil|tadalafil|vardenafil|viagra|cialis|levitra|spedra|avanafil/);
+  d('nitre', 'dérivé nitré', /trinitrine|nitroglycerin|isosorbide|natispray|trinitrine|risordan|cordil|langoran|nitriderm|monicor|molsidomin|corvasal/);
+
+  return C;
+});
